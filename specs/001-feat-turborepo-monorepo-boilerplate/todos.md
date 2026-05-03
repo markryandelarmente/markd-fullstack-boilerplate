@@ -41,23 +41,23 @@
 
 > Covers: AC5 — `packages/types` importable from both apps
 
-- [ ] [GREEN] Create `packages/types` with `package.json` `exports`, `tsconfig` extending repo base, and at least one exported type (e.g. `HealthStatus`)
-- [ ] [RED] Add a minimal typecheck or test that fails if the package does not build (optional: small `tsd`-style check or turbo `typecheck` task)
-- [ ] [GREEN] Fix exports until `pnpm typecheck --filter=@repo/types` (or chosen package name) passes
+- [x] [GREEN] Create `packages/types` with `package.json` `exports`, `tsconfig` extending repo base, and at least one exported type (e.g. `HealthStatus`)
+- [x] [RED] Add a minimal typecheck or test that fails if the package does not build (optional: small `tsd`-style check or turbo `typecheck` task)
+- [x] [GREEN] Fix exports until `pnpm typecheck --filter=@repo/types` (or chosen package name) passes
 
 ### `packages/utils`
 
 > Covers: AC5 — `packages/utils` importable
 
-- [ ] [GREEN] Create `packages/utils` with one trivial pure function and tests optional (follow eslint-config); ensure build/tsc output configured for consumers
+- [x] [GREEN] Create `packages/utils` with one trivial pure function and tests optional (follow eslint-config); ensure build/tsc output configured for consumers
 
 ### `packages/ui` (Shadcn stub)
 
 > Covers: AC5 — `packages/ui` importable from both apps; supports AC4 — component from `packages/ui` on web
 
-- [ ] [GREEN] Initialize `packages/ui` for React components (Tailwind + Shadcn-compatible structure): `package.json`, `tsconfig`, barrel export
-- [ ] [GREEN] Add one minimal shared component (e.g. `Button` or `HelloCard`) styled with Tailwind; document how `apps/web` consumes styles (transpilePackages / tailwind content paths)
-- [ ] [GREEN] Add a **server-safe** secondary export from `packages/ui` (e.g. `export const boilerplateTitle = "…"` in a non-React entry or subpath) so `apps/api` can `import` from `@repo/ui` without pulling React/DOM — satisfies AC5 literally
+- [x] [GREEN] Initialize `packages/ui` for React components (Tailwind + Shadcn-compatible structure): `package.json`, `tsconfig`, barrel export
+- [x] [GREEN] Add one minimal shared component (e.g. `Button` or `HelloCard`) styled with Tailwind; document how `apps/web` consumes styles (transpilePackages / tailwind content paths)
+- [x] [GREEN] Add a **server-safe** secondary export from `packages/ui` (e.g. `export const boilerplateTitle = "…"` in a non-React entry or subpath) so `apps/api` can `import` from `@repo/ui` without pulling React/DOM — satisfies AC5 literally
 
 ---
 
