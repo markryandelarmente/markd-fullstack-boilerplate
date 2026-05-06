@@ -8,9 +8,8 @@ import { defineConfig } from 'prisma/config';
 const databaseUrl =
   process.env.DATABASE_URL ??
   'postgresql://postgres:postgres@127.0.0.1:55432/starter?schema=public';
-
 export default defineConfig({
-  schema: 'prisma/schema.prisma',
+  schema: 'prisma/schema',
   migrations: {
     path: 'prisma/migrations',
     seed: 'ts-node --compiler-options {"module":"CommonJS"} prisma/seed.ts',

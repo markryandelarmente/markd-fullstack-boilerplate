@@ -12,6 +12,8 @@
     "test:watch": "jest --watch --config ./jest.watch.cjs",
     "db:seed": "prisma db seed",
     "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:push": "prisma db push",
     "postinstall": "prisma generate"
   },
   "dependencies": {
