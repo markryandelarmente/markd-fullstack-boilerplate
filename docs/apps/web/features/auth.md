@@ -21,6 +21,7 @@ As a web user, I want to register and log in, then access protected pages based 
 
 ## Current capabilities
 
+- [x] App Router routes for register, login, protected, and admin screens
 - [x] Better Auth web client configured with `NEXT_PUBLIC_API_URL`
 - [x] Register page with shadcn + react-hook-form + zod validation
 - [x] Login page with shadcn + react-hook-form + zod validation

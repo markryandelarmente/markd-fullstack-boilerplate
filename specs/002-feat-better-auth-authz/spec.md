@@ -110,4 +110,5 @@ All forms must use the **shadcn + react-hook-form** pattern (documented in `apps
 |------|--------|
 | 2026-05-06 | Iteration: remove web Playwright test requirement and switch to API-only auth verification in CI. |
 | 2026-05-06 | **`pnpm test:watch`**: root runs **`pnpm --filter @repo/api`** Jest **`--watch`** on unit tests (Turbo skipped so watch keystrokes get a TTY); e2e still **`pnpm test`**. |
-| 2026-05-06 | **Web form convention**: all `apps/web` forms must use shadcn Card/Field layout + `react-hook-form` + zod validation; convention documented in `apps/web/AGENTS.md`; `pages/register.tsx` and `pages/login.tsx` refactored accordingly. |
+| 2026-05-06 | **Web App Router migration**: `apps/web` routes moved from `pages/` to `app/`; project rules now require App Router route files and `next/navigation`. |
+| 2026-05-06 | **Web form convention**: all `apps/web` forms must use shadcn Card/Field layout + `react-hook-form` + zod validation; convention documented in `apps/web/AGENTS.md`; register and login route files refactored accordingly. |

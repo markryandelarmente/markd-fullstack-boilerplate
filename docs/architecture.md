@@ -8,7 +8,7 @@ This repository is a **Turborepo + PNPM** monorepo. A **Next.js** app (`apps/web
 
 | App | Role |
 |-----|------|
-| **Web** (`apps/web`) | Pages Router UI, Tailwind, and consumption of `@repo/ui`, `@repo/types`, and `@repo/utils`. Optional future calls to the API via HTTP (e.g. `NEXT_PUBLIC_API_URL`). |
+| **Web** (`apps/web`) | App Router UI, Tailwind, and consumption of `@repo/ui`, `@repo/types`, and `@repo/utils`. Optional future calls to the API via HTTP (e.g. `NEXT_PUBLIC_API_URL`). |
 | **API** (`apps/api`) | HTTP API (NestJS), global Zod validation (`nestjs-zod`), Prisma + `@prisma/adapter-pg` to Postgres. Owns migrations and seed under `apps/api/prisma/`. |
 
 Feature-level notes: [[apps/web/features/boilerplate]], [[apps/api/features/boilerplate]].

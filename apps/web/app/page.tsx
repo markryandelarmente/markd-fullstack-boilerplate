@@ -1,3 +1,5 @@
+'use client';
+
 import type { HealthPayload } from '@repo/types';
 import { HelloCard } from '@repo/ui';
 import { formatGreeting } from '@repo/utils';

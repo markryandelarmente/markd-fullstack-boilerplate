@@ -2,7 +2,7 @@
 
 ## Role
 
-Delivers a Pages Router home page that proves Tailwind, shared `@repo/ui` components, and imports from `@repo/types` and `@repo/utils`.
+Delivers an App Router home page that proves Tailwind, shared `@repo/ui` components, and imports from `@repo/types` and `@repo/utils`.
 
 ## User story
 
@@ -16,7 +16,7 @@ As a developer, I want a running Next.js app that consumes workspace packages, s
 
 ## Current capabilities
 
-- [x] Pages Router (`pages/index.tsx`, `pages/_app.tsx`)
+- [x] App Router (`app/layout.tsx`, `app/page.tsx`)
 - [x] Tailwind + PostCSS with monorepo-friendly `content` paths
 - [x] Shadcn-compatible `components.json`, `lib/utils`, and `components/ui/button`
 - [x] Workspace imports: `@repo/types`, `@repo/utils`, `@repo/ui`

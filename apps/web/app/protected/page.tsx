@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { useEffect, type ReactElement } from 'react';
+
 import { authClient } from '@/lib/auth-client';
 
 /**
@@ -15,14 +18,14 @@ export default function ProtectedPage(): ReactElement {
 
   useEffect(() => {
     if (!isPending && !session) {
-      void router.push('/login');
+      router.push('/login');
     }
   }, [isPending, session, router]);
 
   if (isPending) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-neutral-50">
-        <p className="text-sm text-neutral-500">Loading…</p>
+        <p className="text-sm text-neutral-500">Loading...</p>
       </main>
     );
   }
@@ -30,7 +33,7 @@ export default function ProtectedPage(): ReactElement {
   if (!session) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-neutral-50">
-        <p className="text-sm text-neutral-500">Redirecting to login…</p>
+        <p className="text-sm text-neutral-500">Redirecting to login...</p>
       </main>
     );
   }

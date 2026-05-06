@@ -107,16 +107,16 @@
 
 ## Phase 4 — Next.js web app
 
-> Deliverable: `apps/web` runs on page router; `/` uses Tailwind and imports `packages/ui`, `packages/types`, and `packages/utils`; `pnpm dev` starts api + web together. Commit after this phase.
+> Deliverable: `apps/web` runs on App Router; `/` uses Tailwind and imports `packages/ui`, `packages/types`, and `packages/utils`; `pnpm dev` starts api + web together. Commit after this phase.
 
 ### Next.js scaffold
 
 > Covers: AC2 — `pnpm dev` starts both apps; AC4 — Hello World at `/` with Tailwind + Shadcn path; AC5 — imports from all shared packages
 
-- [x] [GREEN] Scaffold `apps/web` with Next.js **Pages Router**, TypeScript, `packages/tsconfig` + `packages/eslint-config` extends; workspace deps on `types`, `utils`, `ui`
+- [x] [GREEN] Scaffold `apps/web` with Next.js **App Router**, TypeScript, `packages/tsconfig` + `packages/eslint-config` extends; workspace deps on `types`, `utils`, `ui`
 - [x] [GREEN] Configure Tailwind (`tailwind.config`, `postcss`, `globals.css`) with `content` paths including `packages/ui` source
 - [x] [GREEN] Initialize Shadcn in `apps/web` per spec notes (preflight / monorepo-friendly flags); align `components.json` with shared `packages/ui` if using alias imports
-- [x] [GREEN] Implement `pages/index.tsx`: Hello World text, Tailwind classes, import shared UI component, display a value from `packages/utils` and a type from `packages/types`
+- [x] [GREEN] Implement `app/page.tsx`: Hello World text, Tailwind classes, import shared UI component, display a value from `packages/utils` and a type from `packages/types`
 
 ### Dev orchestration
 

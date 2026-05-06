@@ -37,7 +37,7 @@ Set up a production-ready monorepo boilerplate using Turborepo and PNPM workspac
 
 - Turborepo + PNPM workspace configuration
 - `apps/api` — NestJS app scaffold (health endpoint, Zod validation pipe, Prisma module wired)
-- `apps/web` — Next.js app scaffold (page router, TailwindCSS, ShadcnUI initialized, Hello World page)
+- `apps/web` — Next.js app scaffold (App Router, TailwindCSS, ShadcnUI initialized, Hello World page)
 - `packages/ui` — shared ShadcnUI component library stub
 - `packages/types` — shared TypeScript type definitions stub
 - `packages/utils` — shared utility functions stub
@@ -80,8 +80,9 @@ Set up a production-ready monorepo boilerplate using Turborepo and PNPM workspac
 │   │   ├── jest.config.ts
 │   │   └── package.json
 │   └── web/
-│       ├── pages/
-│       │   └── index.tsx
+│       ├── app/
+│       │   ├── layout.tsx
+│       │   └── page.tsx
 │       ├── .env.example
 │       └── package.json
 ├── packages/

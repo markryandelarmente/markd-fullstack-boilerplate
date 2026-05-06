@@ -1,5 +1,14 @@
 # apps/web — Agent Rules
 
+## Routing
+
+- Use the Next.js App Router under `apps/web/app`.
+- Add route UI with `page.tsx` files and shared route chrome with `layout.tsx`.
+- Import global CSS only from `app/layout.tsx`.
+- Do not add new `pages/` routes or a custom `pages/_app.tsx`.
+- Use `next/navigation` for client navigation hooks; do not use `next/router`.
+- Add `'use client'` only to files that need browser-only hooks, event handlers, or client libraries.
+
 ## Form components
 
 Always build forms using the shadcn pattern:

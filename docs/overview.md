@@ -6,7 +6,7 @@ Monorepo boilerplate for full-stack TypeScript apps: a NestJS API with Prisma an
 
 ## Tech stack
 
-- **Web:** Next.js (Pages Router), React, TypeScript, Tailwind CSS, Shadcn-style components
+- **Web:** Next.js (App Router), React, TypeScript, Tailwind CSS, Shadcn-style components
 - **API:** NestJS, Prisma, Postgres, Zod validation (via `nestjs-zod`)
 - **Tooling:** Turborepo, PNPM workspaces, GitHub Actions, Docker Compose (local DB)
 

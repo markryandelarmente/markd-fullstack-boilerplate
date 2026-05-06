@@ -1,9 +1,12 @@
+'use client';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+import type { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { ReactElement } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -36,7 +39,7 @@ export default function RegisterPage(): ReactElement {
       return;
     }
 
-    await router.push('/protected');
+    router.push('/protected');
   }
 
   return (
@@ -103,7 +106,7 @@ export default function RegisterPage(): ReactElement {
 
                 <Field>
                   <Button type="submit" disabled={isSubmitting} className="w-full">
-                    {isSubmitting ? 'Creating account…' : 'Register'}
+                    {isSubmitting ? 'Creating account...' : 'Register'}
                   </Button>
                   <FieldDescription className="text-center">
                     Already have an account?{' '}
