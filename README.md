@@ -2,79 +2,101 @@
 
 Turborepo and PNPM workspaces with a **NestJS** API (`apps/api`), a **Next.js** frontend (`apps/web`), shared packages under `packages/`, and **Postgres** for Prisma via Docker Compose.
 
-## Prerequisites
+---
 
-- **Node.js** 20+ (see [`.nvmrc`](./.nvmrc); `engines` is set in root `package.json`)
-- **PNPM** 9+ (see root `packageManager`; use [Corepack](https://nodejs.org/api/corepack.html) or install PNPM globally)
-- **Docker** (Docker Compose) for local Postgres
+## Prerequisites and requirements
 
-## Clone and install
+Before you run anything, make sure you have the following installed and available on your `PATH`.
+
+| Requirement | Version / notes | Why it matters |
+|---------------|-----------------|----------------|
+| **Git** | Any recent version | Clone the repository. |
+| **Node.js** | **20.x or newer** (LTS recommended) | Matches root `engines.node` and [`.nvmrc`](./.nvmrc) (`20`). Use [nvm](https://github.com/nvm-sh/nvm), [fnm](https://github.com/Schniz/fnm), or your OS installer. |
+| **PNPM** | **9.x** (see root `packageManager`: `pnpm@9.15.4`) | Workspaces and lockfile are PNPM-specific. Enable via [Corepack](https://nodejs.org/api/corepack.html): `corepack enable` then `corepack prepare pnpm@9.15.4 --activate`, or install PNPM globally. |
+| **Docker Engine** + **Docker Compose** | Recent stable (Compose V2: `docker compose …`) | Local Postgres runs in a container from the root `docker-compose.yml`. |
+
+**Optional but useful**
+
+- **curl** or a browser — smoke-test `GET /health` on the API.
+- **A code editor** with TypeScript and ESLint support — matches repo tooling.
+
+---
+
+## How to run the project
+
+Follow these steps **from the repository root** after cloning.
+
+### 1. Clone and install dependencies
 
 ```bash
-git clone <your-fork-or-repo-url> full-stack-starter-kit
+git clone <your-repo-url> full-stack-starter-kit
 cd full-stack-starter-kit
 pnpm install
 ```
 
-`pnpm install` runs workspace lifecycle scripts (including `prisma generate` for `apps/api`).
+`pnpm install` links all workspaces and runs lifecycle scripts (including **`prisma generate`** for `apps/api`).
 
-## Environment variables
+### 2. Configure environment variables
 
-Each app loads its own `.env` from its directory (not from the repo root).
+Each app reads **its own** `.env` next to that app (not from the repo root).
 
-1. Copy the examples:
+```bash
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+```
 
-   ```bash
-   cp apps/api/.env.example apps/api/.env
-   cp apps/web/.env.example apps/web/.env
-   ```
+- **`apps/api/.env`** — **`DATABASE_URL` is required.** If it is missing, the API fails on startup when Prisma initializes.
+- **`apps/web/.env`** — Optional for the starter home page; use it for `NEXT_PUBLIC_*` variables (see `apps/web/.env.example`).
 
-2. Adjust values if your Postgres host, port, or credentials differ.
+Edit `apps/api/.env` if your Postgres host, port, user, password, or database name differ from the defaults in `.env.example`.
 
-**Without a proper `apps/api/.env`:** `DATABASE_URL` is missing → `PrismaService` throws when the API boots (`DATABASE_URL must be set`). **Without `apps/web/.env`:** the web app may still run; optional `NEXT_PUBLIC_*` keys are documented in `apps/web/.env.example`.
-
-## Database (Docker Compose)
-
-From the repo root:
+### 3. Start Postgres (Docker Compose)
 
 ```bash
 docker compose up -d
 ```
 
-This starts Postgres on **localhost:55432** (mapped from container port 5432) with user `postgres`, password `postgres`, database `starter` — matching `apps/api/.env.example`.
+Wait until the `postgres` service is healthy. By default this exposes Postgres on **localhost:55432** (user `postgres`, password `postgres`, database `starter`), matching `apps/api/.env.example`.
 
-## Prisma migrations and seed
+### 4. Apply database migrations (and optional seed)
 
-With Postgres running and `apps/api/.env` in place:
+With Postgres running and `apps/api/.env` present:
 
 ```bash
 pnpm --filter @repo/api db:migrate
 pnpm --filter @repo/api db:seed
 ```
 
-(`db:migrate` runs `prisma migrate dev` in `apps/api`; use `prisma migrate deploy` in CI or production.)
+`db:migrate` runs `prisma migrate dev` inside `apps/api`. For production-like environments, use `prisma migrate deploy` instead (as in CI).
 
-## Dev servers
+### 5. Start the dev servers
 
-| App | Default URL | Package |
-|-----|-------------|---------|
-| API | http://127.0.0.1:4000 | `@repo/api` |
-| Web | http://127.0.0.1:3000 | `@repo/web` |
-
-From the **repo root**, start both (Turborepo runs each package’s `dev` script; dependency packages are built first):
+From the **repo root**, start the API and web app together (Turborepo runs both; workspace packages are built first where needed):
 
 ```bash
 pnpm dev
 ```
 
-To run one app:
+| App | URL | Stop |
+|-----|-----|------|
+| **API** (NestJS) | http://127.0.0.1:4000 | `Ctrl+C` in the terminal running `pnpm dev` |
+| **Web** (Next.js) | http://127.0.0.1:3000 | same |
+
+**Run a single app** (still from repo root):
 
 ```bash
 pnpm --filter @repo/api dev
 pnpm --filter @repo/web dev
 ```
 
-## Quality checks
+### 6. Verify it is running
+
+- **Web:** Open http://127.0.0.1:3000 — you should see the starter page (Tailwind + shared `@repo/ui` + Shadcn-style controls).
+- **API:** `curl -s http://127.0.0.1:4000/health` should return JSON like `{"status":"ok"}`.
+
+---
+
+## Quality checks (from repo root)
 
 ```bash
 pnpm lint
@@ -83,11 +105,15 @@ pnpm test
 pnpm build
 ```
 
-API tests include Jest unit tests and Supertest e2e tests; e2e expects `DATABASE_URL` to point at a reachable Postgres (see `apps/api/test/app.e2e-spec.ts`).
+API **e2e** tests expect a reachable Postgres at the URL in **`DATABASE_URL`** (see `apps/api/test/app.e2e-spec.ts`). Run Docker Compose before `pnpm test` if you rely on the default local URL.
+
+---
 
 ## CI
 
 [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs on **pull requests** and pushes to `main`: install, Prisma generate, `prisma migrate deploy` against a **Postgres service container**, then `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
+
+---
 
 ## Monorepo layout
 
@@ -95,4 +121,4 @@ API tests include Jest unit tests and Supertest e2e tests; e2e expects `DATABASE
 - `apps/web` — Next.js (Pages Router), Tailwind, shared UI consumption
 - `packages/types`, `packages/utils`, `packages/ui`, `packages/eslint-config`, `packages/tsconfig` — shared libraries and tooling
 
-See [`specs/001-feat-turborepo-monorepo-boilerplate/spec.md`](./specs/001-feat-turborepo-monorepo-boilerplate/spec.md) for acceptance criteria and technical notes.
+For architecture and data flow, see [`docs/architecture.md`](./docs/architecture.md). For acceptance criteria and technical notes, see [`specs/001-feat-turborepo-monorepo-boilerplate/spec.md`](./specs/001-feat-turborepo-monorepo-boilerplate/spec.md).
