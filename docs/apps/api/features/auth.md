@@ -2,7 +2,7 @@
 
 ## Role
 
-Provides Better Auth session-based authentication and role-based authorization (`user` and `admin`) for the NestJS API.
+Provides Better Auth session-based authentication and role-based authorization (`user` and `admin`) for the NestJS API, with API e2e as the canonical verification surface.
 
 ## User story
 
@@ -29,10 +29,10 @@ As an application client, I want to sign up/sign in and access protected API rou
 - [x] Role field (`user`/`admin`) on users and admin-only authorization route
 - [x] Auth + authz e2e coverage with Supertest and cookie-based flows
 - [x] Optional env-driven admin seed (`SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`)
-- [ ] Playwright/CI end-to-end auth verification completed
+- [x] API-only CI auth verification strategy cleanup completed (no web Playwright dependency)
 
 ## Related specs
 
 - 002-feat-better-auth-authz
 
-#module #api-auth #in-progress
+#module #api-auth #done

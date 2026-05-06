@@ -2,7 +2,7 @@
 
 ## Role
 
-Provides browser auth flows (register/login) and proof pages (`/protected`, `/admin`) using cookie sessions managed by the API.
+Provides browser auth flows (register/login) and proof pages (`/protected`, `/admin`) using cookie sessions managed by the API, without requiring a web Playwright suite in this iteration.
 
 ## User story
 
@@ -26,10 +26,9 @@ As a web user, I want to register and log in, then access protected pages based 
 - [x] Login page with shadcn + react-hook-form + zod validation
 - [x] Protected page enforcing authenticated access behavior
 - [x] Admin page demonstrating role-based access behavior
-- [ ] Playwright smoke tests for auth flows in CI
 
 ## Related specs
 
 - 002-feat-better-auth-authz
 
-#module #web-auth #in-progress
+#module #web-auth #done

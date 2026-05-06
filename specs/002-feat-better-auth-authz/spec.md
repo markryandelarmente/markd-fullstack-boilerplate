@@ -1,7 +1,7 @@
 # Better Auth: sessions, roles, and end-to-end proof (Nest + Next)
 
 **Type:** feature  
-**Status:** in-progress  
+**Status:** done  
 **Created:** 2026-05-06  
 **Branch:** feature/better-auth-authz
 
@@ -9,14 +9,14 @@
 
 ## Overview
 
-Add **authentication and authorization** with **Better Auth** running **only in `apps/api` (NestJS)**. The API remains the single Prisma/Postgres owner. The web app uses **HTTP-only session cookies** and **credentialed** cross-origin requests. **Sign-in is email + password only** in v1. **Authorization** is **role-based** (`user` | `admin`) enforced in Nest. The web app ships **register/login** plus **protected** and **admin-only** proof pages. **API and Playwright** tests cover the critical paths; **email verification**, **password reset**, and **OAuth** are out of scope for v1.
+Add **authentication and authorization** with **Better Auth** running **only in `apps/api` (NestJS)**. The API remains the single Prisma/Postgres owner. The web app uses **HTTP-only session cookies** and **credentialed** cross-origin requests. **Sign-in is email + password only** in v1. **Authorization** is **role-based** (`user` | `admin`) enforced in Nest. The web app ships **register/login** plus **protected** and **admin-only** proof pages. **API e2e tests** cover the critical paths; **email verification**, **password reset**, **OAuth**, and web Playwright coverage are out of scope for v1.
 
 ## Goals
 
 - Mount Better Auth on Nest with the Prisma adapter; persist auth tables and sessions in the existing database pipeline (`apps/api/prisma`).
 - Expose a clear CORS + **trusted origin** story for local dev and production (cookie-based sessions from `apps/web` to the API).
 - Enforce **authentication** and **role-based authorization** in Nest (guards/decorators as appropriate for the chosen integration).
-- Deliver minimal but real **web flows** and **Playwright** smoke tests that run in CI (API + web + Postgres).
+- Deliver minimal but real **web flows** with verification focused on **API e2e tests** in CI.
 
 ## Acceptance Criteria
 
@@ -26,7 +26,7 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 - [ ] **Optional seed**: when configured env vars are present, `pnpm --filter @repo/api db:seed` creates an **admin** user (documented credentials pattern); when absent, seed does not fail and does not create an admin.
 - [ ] `apps/web` includes **register** and **login** pages that talk to the API’s Better Auth routes; includes a **protected** page (unauthenticated users are redirected or blocked per chosen UX) and an **admin-only** page that demonstrates non-admin cannot access it.
 - [ ] **Jest/Supertest** (existing API harness) covers auth + session + at least one role-protected route using cookies as appropriate.
-- [ ] **Playwright** is added and runs a **smoke** flow in CI (register/login/protected; admin path may use seeded admin or a dedicated flow—documented and stable).
+- [ ] **API e2e tests** remain the canonical test surface for auth/session/role behavior in CI; no web Playwright suite is required in this iteration.
 - [ ] `apps/api/.env.example` and `apps/web/.env.example` document new variables (API base URL for web, Better Auth secrets, CORS/trusted origins, optional seed admin vars).
 - [ ] No **direct Postgres** usage from `apps/web`; DB access remains only through `apps/api`.
 
@@ -39,7 +39,7 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 - **Email + password** authentication only (Better Auth email/password plugin as applicable).
 - **Roles**: `user` and `admin` on the user record (or equivalent supported by Better Auth + Prisma); Nest enforcement for protected and admin routes.
 - **Web UI**: register, login, protected proof page, admin-only proof page (scope **B** from discovery).
-- **Tests**: extended **API** e2e + **Playwright** smoke (**Playwright** as the browser runner).
+- **Tests**: extended **API** e2e coverage (auth, session, and role behavior) as the primary verification surface.
 - **Optional admin seed** via env-driven credentials.
 
 ### Out of Scope
@@ -55,8 +55,8 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 ### Affected Areas
 
 - `apps/api` — Nest bootstrap (`main.ts` / body parser / CORS), new auth module wiring (e.g. community Nest + Better Auth integration), Prisma schema and migrations, seed, existing e2e setup.
-- `apps/web` — new pages for auth and proof routes, Better Auth **client** configured to use the **API base URL**, env for public API URL, Playwright config and tests.
-- Root **`pnpm` / Turborepo / CI** — ensure Playwright browsers install and **e2e** job starts **Postgres + migrate + API + web** (or equivalent) before Playwright; extend `pnpm test` or add a dedicated script as appropriate; **`pnpm test:watch`** at the repo root runs **`pnpm --filter @repo/api test:watch`** (Jest **unit** watch only; not via Turbo so **stdin/TTY** reaches Jest for interactive keys; e2e remains **`pnpm test`** / CI).
+- `apps/web` — new pages for auth and proof routes, Better Auth **client** configured to use the **API base URL**, env for public API URL.
+- Root **`pnpm` / Turborepo / CI** — keep CI focused on Postgres + migrate + API-oriented test gates; **`pnpm test:watch`** at the repo root runs **`pnpm --filter @repo/api test:watch`** (Jest **unit** watch only; not via Turbo so **stdin/TTY** reaches Jest for interactive keys; e2e remains **`pnpm test`** / CI).
 
 ### Data / Schema Changes
 
@@ -75,7 +75,6 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 - **`better-auth`** and **`@better-auth/prisma-adapter`** (versions pinned per implementation).
 - Nest integration package (e.g. community **`nestjs-better-auth`** or current recommended integration)—record exact package in implementation and lockfile.
 - **`better-auth` client** (or documented fetch patterns) in `apps/web` for sign-up/sign-in and session reads.
-- **Playwright** (dev dependency in `apps/web` or workspace root per repo convention).
 - **`react-hook-form`**, **`@hookform/resolvers`**, **`zod`** in `apps/web` for form state and validation.
 
 ### Web Form Convention (`apps/web`)
@@ -93,7 +92,7 @@ All forms must use the **shadcn + react-hook-form** pattern (documented in `apps
 - **Missing/invalid session cookie**: protected API returns **401**; web proof page redirects to login or shows unauthenticated state—behavior documented and covered by tests.
 - **Admin route as `user`**: **403** from API; admin proof page shows forbidden or redirects—consistent with app patterns.
 - **Seed admin env partial**: spec requires seed either creates a valid admin or skips—no half-created users.
-- **CI**: Playwright must not flake on timing—use `baseURL`, retries policy, and wait for navigations; ensure DB is migrated before tests.
+- **CI**: API e2e should remain deterministic with migrated DB state and explicit seed behavior where needed.
 
 ## Open Questions
 
@@ -109,5 +108,6 @@ All forms must use the **shadcn + react-hook-form** pattern (documented in `apps
 
 | Date | Change |
 |------|--------|
+| 2026-05-06 | Iteration: remove web Playwright test requirement and switch to API-only auth verification in CI. |
 | 2026-05-06 | **`pnpm test:watch`**: root runs **`pnpm --filter @repo/api`** Jest **`--watch`** on unit tests (Turbo skipped so watch keystrokes get a TTY); e2e still **`pnpm test`**. |
 | 2026-05-06 | **Web form convention**: all `apps/web` forms must use shadcn Card/Field layout + `react-hook-form` + zod validation; convention documented in `apps/web/AGENTS.md`; `pages/register.tsx` and `pages/login.tsx` refactored accordingly. |

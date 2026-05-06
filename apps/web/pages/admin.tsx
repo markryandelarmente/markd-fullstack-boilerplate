@@ -42,7 +42,10 @@ export default function AdminPage(): ReactElement {
   if (!isAdmin) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 p-8">
-        <div className="w-full max-w-md rounded-lg border border-red-200 bg-white p-8 shadow-sm">
+        <div
+          data-testid="admin-forbidden"
+          className="w-full max-w-md rounded-lg border border-red-200 bg-white p-8 shadow-sm"
+        >
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-red-500">
             403 Forbidden
           </p>
@@ -61,7 +64,10 @@ export default function AdminPage(): ReactElement {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 p-8">
-      <div className="w-full max-w-md rounded-lg border border-green-200 bg-white p-8 shadow-sm">
+      <div
+        data-testid="admin-success"
+        className="w-full max-w-md rounded-lg border border-green-200 bg-white p-8 shadow-sm"
+      >
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-green-600">
           Admin access granted
         </p>

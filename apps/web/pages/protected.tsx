@@ -37,7 +37,10 @@ export default function ProtectedPage(): ReactElement {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 p-8">
-      <div className="w-full max-w-md rounded-lg border border-green-200 bg-white p-8 shadow-sm">
+      <div
+        data-testid="protected-success"
+        className="w-full max-w-md rounded-lg border border-green-200 bg-white p-8 shadow-sm"
+      >
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-green-600">
           Authenticated
         </p>

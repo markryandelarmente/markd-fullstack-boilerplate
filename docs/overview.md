@@ -13,9 +13,9 @@ Monorepo boilerplate for full-stack TypeScript apps: a NestJS API with Prisma an
 ## Apps
 
 - [[apps/web/features/boilerplate]] — Next.js frontend #done
-- [[apps/web/features/auth]] — Web auth flows and proof pages #in-progress
+- [[apps/web/features/auth]] — Web auth flows and proof pages #done
 - [[apps/api/features/boilerplate]] — NestJS backend #done
-- [[apps/api/features/auth]] — API auth sessions and role guards #in-progress
+- [[apps/api/features/auth]] — API auth sessions and role guards #done
 
 ## Packages
 

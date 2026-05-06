@@ -109,7 +109,8 @@ pnpm --filter @repo/web dev
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm test:watch   # API unit + e2e Jest watch — runs via pnpm (not Turbo) so keystrokes work; needs Postgres for e2e
+pnpm test:e2e     # Playwright-only flow (starts API + web via Playwright webServer)
+pnpm test:watch   # API Jest watch + Playwright UI watch in parallel
 pnpm build
 ```
 

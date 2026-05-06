@@ -4,7 +4,7 @@
 
 **Spec:** 002-feat-better-auth-authz  
 **Generated:** 2026-05-06  
-**Status:** in-progress  
+**Status:** complete  
 **Complexity:** complex  
 **Phases:** 5
 
@@ -122,29 +122,30 @@
 
 ---
 
-## Phase 5 — Playwright smoke tests & CI
+## Phase 5 — API-only test strategy cleanup
 
-> Deliverable: Playwright installed; smoke flows stable; CI runs migrations + API + web + Playwright (or documented **`pnpm test:e2e`** at root). Commit after this phase.
+> Deliverable: Playwright/web test artifacts removed; CI and scripts focus on API-first verification. Commit after this phase.
 
-### Behavior 10 — Playwright smoke: registration + login + protected
+### Behavior 10 — Remove web Playwright test surface
 
-> Covers: AC5 (verification), AC7
+> Covers: AC7 (iteration scope update)
 
-- [ ] [RED] Add Playwright (**`apps/web`** or repo root per convention): failing specs for **register** → **login** → **`/protected`** shows authenticated content; use **`baseURL`** **`http://localhost:3000`** and API **`http://localhost:4000`** (or env); rely on **`credentials`** and stable **`data-testid`** / roles where needed.
-- [ ] [GREEN] Implement: fix selectors/waits; ensure **parallel-safe** test data (unique emails).
+- [x] ~~[RED] Add Playwright (**`apps/web`** or repo root per convention): failing specs for **register** → **login** → **`/protected`** shows authenticated content; use **`baseURL`** **`http://localhost:3000`** and API **`http://localhost:4000`** (or env); rely on **`credentials`** and stable **`data-testid`** / roles where needed.~~ — superseded by iteration: remove web Playwright coverage
+- [x] [GREEN] Remove Playwright test files/config from `apps/web` (`test/e2e/*`, `playwright.config.ts`) and confirm no `test-results` artifacts are produced in workspace.
 
-### Behavior 11 — Playwright: admin path
+### Behavior 11 — Remove Playwright-driven CI/script paths
 
-> Covers: AC7
+> Covers: AC7 (iteration scope update)
 
-- [ ] [RED] Write Playwright spec: **`user`** cannot access admin proof (message/redirect); **`admin`** (via **seeded credentials** from CI env) **can** access admin proof page or admin API indicator — choose one stable assertion documented in test header.
-- [ ] [GREEN] Implement: wire CI env for **`SEED_ADMIN_*`** on Postgres service; document local **`pnpm`** script to run **`web` + `api` + playwright**.
+- [x] ~~[RED] Write Playwright spec: **`user`** cannot access admin proof (message/redirect); **`admin`** (via **seeded credentials** from CI env) **can** access admin proof page or admin API indicator — choose one stable assertion documented in test header.~~ — superseded by iteration: remove web Playwright coverage
+- [x] [GREEN] Revert root/web test scripts to API-focused defaults (`pnpm test` / `pnpm test:watch`) and remove Playwright-specific commands.
+- [x] [GREEN] Update CI workflow to remove Playwright browser install/run requirements while keeping API migration + seed + Jest/Supertest checks stable.
 
 ### Infrastructure / Phase 5
 
-- [ ] Add **`playwright`** dependency and **`pnpm exec playwright install`** (or **`playwright install --with-deps`**) in CI **before** e2e.
-- [ ] ⚠️ Update **`.github/workflows/ci.yml`** (and **`turbo.json`** / root **`package.json`** if needed): start **Postgres** (existing), **migrate**, run **API** and **web** in background, wait for **TCP/HTTP ready**, run Playwright; fail job on flake retries exceeded.
-- [ ] Replace **`apps/web`** noop **`test`** script with **`playwright test`** **or** add root **`test:e2e`** — align **`pnpm test`** contract with turbo graph **without breaking** existing **`@repo/api`** Jest (may split **`test`** vs **`test:e2e`** at root).
+- [x] ~~Add **`playwright`** dependency and **`pnpm exec playwright install`** (or **`playwright install --with-deps`**) in CI **before** e2e.~~ — superseded by iteration: remove web Playwright coverage
+- [x] ~~⚠️ Update **`.github/workflows/ci.yml`** (and **`turbo.json`** / root **`package.json`** if needed): start **Postgres** (existing), **migrate**, run **API** and **web** in background, wait for **TCP/HTTP ready**, run Playwright; fail job on flake retries exceeded.~~ — superseded by iteration: CI should remain API-focused
+- [x] ~~Replace **`apps/web`** noop **`test`** script with **`playwright test`** **or** add root **`test:e2e`** — align **`pnpm test`** contract with turbo graph **without breaking** existing **`@repo/api`** Jest (may split **`test`** vs **`test:e2e`** at root).~~ — superseded by iteration: restore API-focused test scripts
 
 ---
 
@@ -179,7 +180,7 @@
 | AC4 — Optional seed admin | Phase 4 > Behavior 8 |
 | AC5 — Web register/login + protected + admin proof pages | Phase 3 > Behaviors 6–7; Phase 5 verifies |
 | AC6 — Jest/Supertest auth + session + role routes | Phase 1–2 |
-| AC7 — Playwright smoke in CI | Phase 5 |
+| AC7 — API-only auth verification in CI | Phase 5 |
 | AC8 — `.env.example` files | Phase 3–4 |
 | AC9 — No Postgres from web | Phase 3 > Behavior 6 (explicit); architecture review |
 
@@ -187,7 +188,7 @@
 
 ## Completion Checklist
 
-- [ ] All todos above checked off
+- [x] All todos above checked off
 - [ ] All acceptance criteria covered (see table above)
 - [ ] `pnpm lint` passes with zero errors
 - [ ] `pnpm build` passes

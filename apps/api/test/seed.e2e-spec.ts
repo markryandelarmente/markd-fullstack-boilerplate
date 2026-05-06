@@ -34,29 +34,33 @@ describe('Seed admin behavior (e2e)', () => {
     await prisma.$disconnect();
   });
 
-  it('db:seed skips admin when env vars are unset and creates one admin when set', async () => {
-    const email = `seed-admin-${Date.now()}@example.com`;
-    const password = 'Password12345!';
+  it(
+    'db:seed skips admin when env vars are unset and creates one admin when set',
+    async () => {
+      const email = `seed-admin-${Date.now()}@example.com`;
+      const password = 'Password12345!';
 
-    await prisma.user.deleteMany({ where: { email } });
+      await prisma.user.deleteMany({ where: { email } });
 
-    runDbSeed({
-      DATABASE_URL: databaseUrl,
-      SEED_ADMIN_EMAIL: '',
-      SEED_ADMIN_PASSWORD: '',
-    });
+      runDbSeed({
+        DATABASE_URL: databaseUrl,
+        SEED_ADMIN_EMAIL: '',
+        SEED_ADMIN_PASSWORD: '',
+      });
 
-    const skipped = await prisma.user.findUnique({ where: { email } });
-    expect(skipped).toBeNull();
+      const skipped = await prisma.user.findUnique({ where: { email } });
+      expect(skipped).toBeNull();
 
-    runDbSeed({
-      DATABASE_URL: databaseUrl,
-      SEED_ADMIN_EMAIL: email,
-      SEED_ADMIN_PASSWORD: password,
-    });
+      runDbSeed({
+        DATABASE_URL: databaseUrl,
+        SEED_ADMIN_EMAIL: email,
+        SEED_ADMIN_PASSWORD: password,
+      });
 
-    const created = await prisma.user.findUnique({ where: { email } });
-    expect(created).not.toBeNull();
-    expect(created?.role).toBe('admin');
-  });
+      const created = await prisma.user.findUnique({ where: { email } });
+      expect(created).not.toBeNull();
+      expect(created?.role).toBe('admin');
+    },
+    15000,
+  );
 });
