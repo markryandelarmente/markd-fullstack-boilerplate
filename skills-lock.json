@@ -7,6 +7,12 @@
       "skillPath": "plugins/developer-kit-typescript/skills/nestjs-code-review/SKILL.md",
       "computedHash": "745bd6ee3a31f2c57d52777b63de0e598966fbf206dbe65c063a7c41862e4fdb"
     },
+    "nestjs-patterns": {
+      "source": "affaan-m/everything-claude-code",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-patterns/SKILL.md",
+      "computedHash": "0ff35d7a72bb462f51629b38dcb525ab0368ff755cbd1cf121c144e7d05f12a1"
+    },
     "nextjs": {
       "source": "vercel/vercel-plugin",
       "sourceType": "github",
