@@ -9,6 +9,13 @@
 - Use `next/navigation` for client navigation hooks; do not use `next/router`.
 - Add `'use client'` only to files that need browser-only hooks, event handlers, or client libraries.
 
+## UI components
+
+- Always use shadcn/ui components from `@/components/ui/*` for app UI before reaching for raw HTML elements or custom primitives.
+- If a needed shadcn component is not present in `apps/web/components/ui`, add it using the shadcn CLI and keep the generated component aligned with the existing `components.json` aliases and style.
+- Compose screens from existing shadcn primitives (`Button`, `Card`, `Input`, `Field`, etc.) and Tailwind utilities; only create custom UI components when shadcn does not provide the needed primitive or composition.
+- Keep new shadcn component files in `apps/web/components/ui` and import them via the `@/components/ui/...` alias.
+
 ## Form components
 
 Always build forms using the shadcn pattern:
