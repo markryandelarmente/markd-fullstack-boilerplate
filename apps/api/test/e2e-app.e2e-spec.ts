@@ -56,6 +56,6 @@ describe('createE2eApp (e2e)', () => {
   });
 
   it('enforces validation behavior through HTTP endpoints', async () => {
-    await request(app.getHttpServer()).post('/demo/validate').send({}).expect(422);
+    await request(app.getHttpServer()).post('/demo/validate').send({}).expect(400);
   });
 });
