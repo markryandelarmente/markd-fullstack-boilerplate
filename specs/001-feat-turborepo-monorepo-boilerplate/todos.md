@@ -69,39 +69,39 @@
 
 > Covers: AC6 — Docker Compose starts Postgres Prisma can connect to; AC7 — placeholder `User` model and `migrate dev`; AC8 — seed stub and `pnpm db:seed`
 
-- [ ] [GREEN] Add `docker-compose.yml` at repo root with Postgres service, named volume, port mapping, and healthcheck
-- [ ] [GREEN] Scaffold `apps/api` NestJS app using `packages/tsconfig` / `packages/eslint-config`; add workspace dependencies on `packages/types`, `packages/utils`, `packages/ui`
-- [ ] [GREEN] Add `apps/api/prisma/schema.prisma` with `User` model per spec; configure `DATABASE_URL` in `apps/api/.env.example`
-- [ ] [GREEN] Add `apps/api/prisma/seed.ts` stub and `prisma` seed config in `package.json`; add `db:seed` script (on `apps/api` and/or root via turbo filter — match README)
-- [ ] [GREEN] Run initial migration (`prisma migrate`) and commit migration folder
+- [x] [GREEN] Add `docker-compose.yml` at repo root with Postgres service, named volume, port mapping, and healthcheck
+- [x] [GREEN] Scaffold `apps/api` NestJS app using `packages/tsconfig` / `packages/eslint-config`; add workspace dependencies on `packages/types`, `packages/utils`, `packages/ui`
+- [x] [GREEN] Add `apps/api/prisma/schema.prisma` with `User` model per spec; configure `DATABASE_URL` in `apps/api/.env.example`
+- [x] [GREEN] Add `apps/api/prisma/seed.ts` stub and `prisma` seed config in `package.json`; add `db:seed` script (on `apps/api` and/or root via turbo filter — match README)
+- [x] [GREEN] Run initial migration (`prisma migrate`) and commit migration folder
 
 ### Health endpoint (TDD)
 
 > Covers: AC3 — `GET /health` returns `{ status: "ok" }`; AC10 — Jest + Supertest examples; AC5 — use shared types/utils (and optional `ui` string) in response
 
-- [ ] [RED] Write failing unit test: `GET /health` (via `HealthController`) returns JSON body `{ status: "ok" }` with appropriate status code
-- [ ] [GREEN] Implement `HealthModule` / `HealthController` and register in `AppModule`; compose response using exports from `packages/types` and `packages/utils` (and optional `packages/ui` server-safe export)
-- [ ] [RED] Write failing e2e test: HTTP `GET /health` returns 200 and `{ status: "ok" }` (public HTTP interface)
-- [ ] [GREEN] Wire NestJS bootstrap (`main.ts`) so e2e passes (global prefix only if tests account for it)
+- [x] [RED] Write failing unit test: `GET /health` (via `HealthController`) returns JSON body `{ status: "ok" }` with appropriate status code
+- [x] [GREEN] Implement `HealthModule` / `HealthController` and register in `AppModule`; compose response using exports from `packages/types` and `packages/utils` (and optional `packages/ui` server-safe export)
+- [x] [RED] Write failing e2e test: HTTP `GET /health` returns 200 and `{ status: "ok" }` (public HTTP interface)
+- [x] [GREEN] Wire NestJS bootstrap (`main.ts`) so e2e passes (global prefix only if tests account for it)
 
 ### Prisma in the app
 
 > Covers: AC6, AC7 — Prisma usable at runtime
 
-- [ ] [GREEN] Add `PrismaService` / `PrismaModule` and register globally or in `AppModule`; ensure `prisma generate` runs on postinstall or `build` in `apps/api`
+- [x] [GREEN] Add `PrismaService` / `PrismaModule` and register globally or in `AppModule`; ensure `prisma generate` runs on postinstall or `build` in `apps/api`
 
 ### Zod validation (TDD)
 
 > Covers: In-scope item — NestJS scaffold includes Zod validation pipe
 
-- [ ] [RED] Write failing e2e (or unit + e2e) test: `POST` to a boilerplate route with **invalid** body returns **400** when validated by Zod (describe behavior, not pipe class name)
-- [ ] [GREEN] Add minimal boilerplate route (e.g. `POST /demo/validate` or under `health`) + register `ZodValidationPipe` (or `nestjs-zod` equivalent) so invalid payloads fail and valid payloads succeed
+- [x] [RED] Write failing e2e (or unit + e2e) test: `POST` to a boilerplate route with **invalid** body returns **400** when validated by Zod (describe behavior, not pipe class name)
+- [x] [GREEN] Add minimal boilerplate route (e.g. `POST /demo/validate` or under `health`) + register `ZodValidationPipe` (or `nestjs-zod` equivalent) so invalid payloads fail and valid payloads succeed
 
 ### API test & build wiring
 
 > Covers: AC10 — Jest + Supertest configured with passing examples
 
-- [ ] [GREEN] Configure `jest.config` for unit vs e2e in `apps/api`; ensure `pnpm test` from root runs API tests via turbo
+- [x] [GREEN] Configure `jest.config` for unit vs e2e in `apps/api`; ensure `pnpm test` from root runs API tests via turbo
 
 ---
 
@@ -113,16 +113,16 @@
 
 > Covers: AC2 — `pnpm dev` starts both apps; AC4 — Hello World at `/` with Tailwind + Shadcn path; AC5 — imports from all shared packages
 
-- [ ] [GREEN] Scaffold `apps/web` with Next.js **Pages Router**, TypeScript, `packages/tsconfig` + `packages/eslint-config` extends; workspace deps on `types`, `utils`, `ui`
-- [ ] [GREEN] Configure Tailwind (`tailwind.config`, `postcss`, `globals.css`) with `content` paths including `packages/ui` source
-- [ ] [GREEN] Initialize Shadcn in `apps/web` per spec notes (preflight / monorepo-friendly flags); align `components.json` with shared `packages/ui` if using alias imports
-- [ ] [GREEN] Implement `pages/index.tsx`: Hello World text, Tailwind classes, import shared UI component, display a value from `packages/utils` and a type from `packages/types`
+- [x] [GREEN] Scaffold `apps/web` with Next.js **Pages Router**, TypeScript, `packages/tsconfig` + `packages/eslint-config` extends; workspace deps on `types`, `utils`, `ui`
+- [x] [GREEN] Configure Tailwind (`tailwind.config`, `postcss`, `globals.css`) with `content` paths including `packages/ui` source
+- [x] [GREEN] Initialize Shadcn in `apps/web` per spec notes (preflight / monorepo-friendly flags); align `components.json` with shared `packages/ui` if using alias imports
+- [x] [GREEN] Implement `pages/index.tsx`: Hello World text, Tailwind classes, import shared UI component, display a value from `packages/utils` and a type from `packages/types`
 
 ### Dev orchestration
 
 > Covers: AC2 — concurrent dev
 
-- [ ] [GREEN] Ensure root `pnpm dev` turbo task runs `apps/api` and `apps/web` dev servers with non-conflicting ports; document ports in README
+- [x] [GREEN] Ensure root `pnpm dev` turbo task runs `apps/api` and `apps/web` dev servers with non-conflicting ports; document ports in README
 
 ---
 
