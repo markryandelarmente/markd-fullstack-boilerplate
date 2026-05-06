@@ -28,11 +28,13 @@ As an application client, I want to sign up/sign in and access protected API rou
 - [x] Email/password auth enabled with cookie sessions
 - [x] Role field (`user`/`admin`) on users and admin-only authorization route
 - [x] Auth + authz e2e coverage with Supertest and cookie-based flows
+- [x] Shared API e2e bootstrap module (`createE2eApp`) centralizes test app initialization, env defaults/validation, and CORS setup
 - [x] Optional env-driven admin seed (`SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`)
 - [x] API-only CI auth verification strategy cleanup completed (no web Playwright dependency)
 
 ## Related specs
 
 - 002-feat-better-auth-authz
+- 003-feat-api-e2e-bootstrap-module
 
 #module #api-auth #done

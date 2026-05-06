@@ -1,8 +1,6 @@
 import { INestApplication } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ZodValidationPipe } from 'nestjs-zod';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
+import { createE2eApp } from './e2e-app';
 
 function joinSetCookieHeader(setCookie: string | string[] | undefined): string {
   if (setCookie == null) return '';
@@ -12,40 +10,16 @@ function joinSetCookieHeader(setCookie: string | string[] | undefined): string {
 /** Better Auth mounts at `/api/auth/*` (see `AuthModule` / `skipBodyParsingMiddleware`). */
 describe('Better Auth (e2e)', () => {
   let app: INestApplication;
-
-  beforeAll(() => {
-    process.env.DATABASE_URL =
-      process.env.DATABASE_URL ??
-      'postgresql://postgres:postgres@localhost:55432/starter?schema=public';
-    process.env.BETTER_AUTH_SECRET =
-      process.env.BETTER_AUTH_SECRET ??
-      '01234567890123456789012345678901-test-secret-dev-only';
-    process.env.BETTER_AUTH_URL = process.env.BETTER_AUTH_URL ?? 'http://127.0.0.1';
-    process.env.CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
-  });
+  let closeApp: () => Promise<void>;
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication({ bodyParser: false });
-    app.useGlobalPipes(new ZodValidationPipe());
-
-    const origins = (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    app.enableCors({
-      origin: origins,
-      credentials: true,
-    });
-
-    await app.init();
+    const e2e = await createE2eApp();
+    app = e2e.app;
+    closeApp = e2e.close;
   });
 
   afterEach(async () => {
-    await app.close();
+    await closeApp();
   });
 
   it('POST /api/auth/sign-up/email returns 200 and Set-Cookie', async () => {

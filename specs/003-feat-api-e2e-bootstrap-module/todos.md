@@ -4,7 +4,7 @@
 
 **Spec:** 003-feat-api-e2e-bootstrap-module  
 **Generated:** 2026-05-06  
-**Status:** in-progress  
+**Status:** complete  
 **Complexity:** complex  
 **Phases:** 3
 
@@ -53,13 +53,13 @@
 > Covers: AC5 — `app.e2e-spec.ts`, `auth.e2e-spec.ts`, and `authz.e2e-spec.ts` are migrated to use the shared module.
 
 - [x] [RED] Write failing test: `auth.e2e-spec.ts` and `authz.e2e-spec.ts` compile and run with shared bootstrap calls and unchanged behavior assertions.
-- [ ] [GREEN] Implement: migrate `apps/api/test/auth.e2e-spec.ts` and `apps/api/test/authz.e2e-spec.ts` to `createE2eApp(options?)`.
+- [x] [GREEN] Implement: migrate `apps/api/test/auth.e2e-spec.ts` and `apps/api/test/authz.e2e-spec.ts` to `createE2eApp(options?)`.
 
 ### Behavior 6 — Duplicate setup blocks are deleted from all target specs
 > Covers: AC6 — Duplicated `beforeAll` env setup, `beforeEach` app/CORS/pipe setup, and `afterEach` close blocks are removed from those three specs.
 
 - [x] [RED] Write failing check: no target spec contains duplicated bootstrap setup blocks once migration is complete.
-- [ ] [GREEN] Implement: remove remaining duplicated `beforeAll`/`beforeEach`/`afterEach` bootstrap logic from the three target specs.
+- [x] [GREEN] Implement: remove remaining duplicated `beforeAll`/`beforeEach`/`afterEach` bootstrap logic from the three target specs.
 
 ---
 
@@ -73,8 +73,8 @@
 ## 📋 Standards Applied
 > Standards from project rules (.cursor/rules, .claude/rules, AGENTS.md, CLAUDE.md, apps/*/AGENTS.md) relevant to this feature. Sub-app AGENTS.md rules take precedence over root rules where they conflict.
 
-- [ ] No directly applicable project rule file exists for `apps/api` test infrastructure; only `apps/web/AGENTS.md` form-construction standards were found.
-- [ ] Keep behavior assertions through public HTTP interfaces (`supertest` endpoint behavior), not internal implementation details.
+- [x] No directly applicable project rule file exists for `apps/api` test infrastructure; only `apps/web/AGENTS.md` form-construction standards were found.
+- [x] Keep behavior assertions through public HTTP interfaces (`supertest` endpoint behavior), not internal implementation details.
 
 ---
 
@@ -94,10 +94,10 @@
 
 ## Completion Checklist
 
-- [ ] All todos above checked off
-- [ ] All acceptance criteria covered (see table above)
-- [ ] `lint` passes with zero errors
-- [ ] `build` passes
-- [ ] `test` passes
-- [ ] Manual test steps from spec verified
-- [ ] Code review done (`/code-review`)
+- [x] All todos above checked off
+- [x] All acceptance criteria covered (see table above)
+- [x] `lint` passes with zero errors
+- [x] `build` passes
+- [x] `test` passes
+- [x] Manual test steps from spec verified
+- [x] Code review done (`/code-review`)

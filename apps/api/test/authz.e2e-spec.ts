@@ -1,10 +1,8 @@
 import { INestApplication } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
-import { ZodValidationPipe } from 'nestjs-zod';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
+import { createE2eApp } from './e2e-app';
 
 function joinSetCookieHeader(setCookie: string | string[] | undefined): string {
   if (setCookie == null) return '';
@@ -36,19 +34,13 @@ async function signUpAndGetCookie(
  */
 describe('Authorization routes (e2e)', () => {
   let app: INestApplication;
+  let closeApp: () => Promise<void>;
   let prisma: PrismaClient;
 
   beforeAll(() => {
-    process.env.DATABASE_URL =
+    const connectionString =
       process.env.DATABASE_URL ??
       'postgresql://postgres:postgres@localhost:55432/starter?schema=public';
-    process.env.BETTER_AUTH_SECRET =
-      process.env.BETTER_AUTH_SECRET ??
-      '01234567890123456789012345678901-test-secret-dev-only';
-    process.env.BETTER_AUTH_URL = process.env.BETTER_AUTH_URL ?? 'http://127.0.0.1';
-    process.env.CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
-
-    const connectionString = process.env.DATABASE_URL!;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   });
 
@@ -57,24 +49,13 @@ describe('Authorization routes (e2e)', () => {
   });
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication({ bodyParser: false });
-    app.useGlobalPipes(new ZodValidationPipe());
-
-    const origins = (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    app.enableCors({ origin: origins, credentials: true });
-
-    await app.init();
+    const e2e = await createE2eApp();
+    app = e2e.app;
+    closeApp = e2e.close;
   });
 
   afterEach(async () => {
-    await app.close();
+    await closeApp();
   });
 
   // ── Behavior 3 — Protected route rejects unauthenticated callers ──────────
