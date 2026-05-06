@@ -3,7 +3,7 @@
 
 **Spec:** 001-feat-turborepo-monorepo-boilerplate  
 **Generated:** 2026-05-03  
-**Status:** in-progress  
+**Status:** complete  
 **Complexity:** complex  
 **Phases:** 5
 
@@ -134,22 +134,22 @@
 
 > Covers: AC12 — CI runs lint, typecheck, test on pull requests
 
-- [ ] [GREEN] Add `.github/workflows/ci.yml` using `pnpm/action-setup` + `actions/setup-node` with pnpm cache, checkout, install, lint, typecheck, test
-- [ ] [GREEN] ⚠️ If e2e or Prisma requires a database, add **Postgres service container** (or `turbo` filter to unit-only tests) so CI is deterministic — align with Phase 3 e2e expectations
-- [ ] [GREEN] Ensure `prisma generate` runs in CI before `build` / `test` as required
+- [x] [GREEN] Add `.github/workflows/ci.yml` using `pnpm/action-setup` + `actions/setup-node` with pnpm cache, checkout, install, lint, typecheck, test
+- [x] [GREEN] ⚠️ If e2e or Prisma requires a database, add **Postgres service container** (or `turbo` filter to unit-only tests) so CI is deterministic — align with Phase 3 e2e expectations
+- [x] [GREEN] Ensure `prisma generate` runs in CI before `build` / `test` as required
 
 ### README & env examples
 
 > Covers: AC1–12 documentation; edge case — missing `.env` called out in README
 
-- [ ] [GREEN] Replace or author root `README.md`: prerequisites, `pnpm install`, `docker compose up -d`, copy `.env.example` → `.env` per app, migrate, seed, `pnpm dev`, `pnpm test`, `pnpm lint`
-- [ ] [GREEN] Add `apps/api/.env.example` and `apps/web/.env.example` with commented keys (per-app env strategy from spec)
+- [x] [GREEN] Replace or author root `README.md`: prerequisites, `pnpm install`, `docker compose up -d`, copy `.env.example` → `.env` per app, migrate, seed, `pnpm dev`, `pnpm test`, `pnpm lint`
+- [x] [GREEN] Add `apps/api/.env.example` and `apps/web/.env.example` with commented keys (per-app env strategy from spec)
 
 ### Final verification
 
 > Covers: all ACs
 
-- [ ] [GREEN] Run full matrix locally: install, lint, typecheck, test, dev smoke; fix turbo pipeline caching if cross-app invalidation observed (see spec edge cases)
+- [x] [GREEN] Run full matrix locally: install, lint, typecheck, test, dev smoke; fix turbo pipeline caching if cross-app invalidation observed (see spec edge cases)
 
 ---
 
@@ -167,10 +167,10 @@
 
 > No project rules were found in `.cursor/rules/`, `.claude/rules/`, `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`. The checklist below uses sensible defaults for this repo; add `AGENTS.md` or `.cursor/rules/` later for project-specific standards.
 
-- [ ] Prefer **public HTTP interface** in e2e tests; unit tests target controller-level public methods
-- [ ] **No `any`** in new TypeScript — use explicit types or `unknown` + narrowing
-- [ ] **Pin dependency versions** for toolchain packages (Turborepo, Prisma, Next) to avoid surprise CI breaks
-- [ ] **Secrets only in `.env`** — never commit real credentials; `.env.example` documents keys only
+- [x] Prefer **public HTTP interface** in e2e tests; unit tests target controller-level public methods
+- [x] **No `any`** in new TypeScript — use explicit types or `unknown` + narrowing
+- [x] **Pin dependency versions** for toolchain packages (Turborepo, Prisma, Next) to avoid surprise CI breaks
+- [x] **Secrets only in `.env`** — never commit real credentials; `.env.example` documents keys only
 
 ---
 
@@ -195,11 +195,11 @@
 
 ## Completion Checklist
 
-- [ ] All todos above checked off
-- [ ] All acceptance criteria covered (see table above)
-- [ ] `pnpm lint` passes with zero errors
-- [ ] `pnpm build` passes
-- [ ] `pnpm test` passes
+- [x] All todos above checked off
+- [x] All acceptance criteria covered (see table above)
+- [x] `pnpm lint` passes with zero errors
+- [x] `pnpm build` passes
+- [x] `pnpm test` passes
 - [ ] Manual: open `apps/web` `/` and confirm UI + shared component
 - [ ] Manual: `curl` / browser `GET /health` on api port
 - [ ] Code review done (`/code-review`)

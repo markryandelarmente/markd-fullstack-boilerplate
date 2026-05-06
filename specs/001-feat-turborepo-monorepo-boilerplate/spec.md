@@ -1,7 +1,7 @@
 # Turborepo Monorepo Boilerplate
 
 **Type:** feature  
-**Status:** in-progress  
+**Status:** done  
 **Created:** 2026-05-03  
 **Branch:** feature/turborepo-monorepo-boilerplate
 
@@ -19,17 +19,17 @@ Set up a production-ready monorepo boilerplate using Turborepo and PNPM workspac
 
 ## Acceptance Criteria
 
-- [ ] `pnpm install` succeeds from the repo root with no errors
-- [ ] `pnpm dev` (via Turborepo) starts both `apps/api` and `apps/web` concurrently
-- [ ] `apps/api` exposes a `GET /health` endpoint returning `{ status: "ok" }`
-- [ ] `apps/web` renders a Hello World page at `/` using TailwindCSS and a component from `packages/ui`
-- [ ] `packages/types`, `packages/utils`, `packages/ui`, `packages/eslint-config`, `packages/tsconfig` are importable from both apps
-- [ ] `docker compose up` starts a local Postgres instance that Prisma can connect to
-- [ ] Prisma schema has a placeholder `User` model and `prisma migrate dev` runs without errors
-- [ ] `prisma/seed.ts` stub exists and runs via `pnpm db:seed`
-- [ ] `pnpm test` runs Jest unit tests and Supertest e2e tests in `apps/api`, with one passing example of each
-- [ ] `pnpm lint` and `pnpm typecheck` pass across all apps and packages
-- [ ] GitHub Actions workflow runs lint, type-check, and tests on every pull request
+- [x] `pnpm install` succeeds from the repo root with no errors
+- [x] `pnpm dev` (via Turborepo) starts both `apps/api` and `apps/web` concurrently
+- [x] `apps/api` exposes a `GET /health` endpoint returning `{ status: "ok" }`
+- [x] `apps/web` renders a Hello World page at `/` using TailwindCSS and a component from `packages/ui`
+- [x] `packages/types`, `packages/utils`, `packages/ui`, `packages/eslint-config`, `packages/tsconfig` are importable from both apps
+- [x] `docker compose up` starts a local Postgres instance that Prisma can connect to
+- [x] Prisma schema has a placeholder `User` model and `prisma migrate dev` runs without errors
+- [x] `prisma/seed.ts` stub exists and runs via `pnpm db:seed`
+- [x] `pnpm test` runs Jest unit tests and Supertest e2e tests in `apps/api`, with one passing example of each
+- [x] `pnpm lint` and `pnpm typecheck` pass across all apps and packages
+- [x] GitHub Actions workflow runs lint, type-check, and tests on every pull request
 
 ## Scope
 

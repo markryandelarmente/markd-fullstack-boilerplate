@@ -38,6 +38,9 @@ importers:
       '@repo/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      dotenv:
+        specifier: 16.4.7
+        version: 16.4.7
       nestjs-zod:
         specifier: 4.3.1
         version: 4.3.1(@nestjs/common@11.1.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.0)(zod@3.25.76)
@@ -84,9 +87,6 @@ importers:
       '@types/supertest':
         specifier: 6.0.3
         version: 6.0.3
-      dotenv:
-        specifier: 16.4.7
-        version: 16.4.7
       eslint:
         specifier: 9.26.0
         version: 9.26.0(jiti@2.6.1)
