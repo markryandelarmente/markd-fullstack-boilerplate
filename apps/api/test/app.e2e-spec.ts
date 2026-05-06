@@ -21,13 +21,13 @@ describe('API (e2e)', () => {
     expect(res.body).toEqual({ status: 'ok' });
   });
 
-  it('POST /demo/validate returns 400 for invalid body', async () => {
-    await request(app.getHttpServer()).post('/demo/validate').send({}).expect(400);
+  it('POST /sample/validate returns 400 for invalid body', async () => {
+    await request(app.getHttpServer()).post('/sample/validate').send({}).expect(400);
   });
 
-  it('POST /demo/validate returns 200 for valid body', async () => {
+  it('POST /sample/validate returns 200 for valid body', async () => {
     const res = await request(app.getHttpServer())
-      .post('/demo/validate')
+      .post('/sample/validate')
       .send({ name: 'Ada' })
       .expect(200);
     expect(res.body).toEqual({ ok: true, name: 'Ada' });

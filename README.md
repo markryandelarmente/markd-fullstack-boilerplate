@@ -126,7 +126,7 @@ API **e2e** tests expect a reachable Postgres at the URL in **`DATABASE_URL`** (
 
 ## Monorepo layout
 
-- `apps/api` — NestJS, Prisma, health and demo routes
+- `apps/api` — NestJS, Prisma, health and sample routes
 - `apps/web` — Next.js (Pages Router), Tailwind, shared UI consumption
 - `packages/types`, `packages/utils`, `packages/ui`, `packages/eslint-config`, `packages/tsconfig` — shared libraries and tooling
 

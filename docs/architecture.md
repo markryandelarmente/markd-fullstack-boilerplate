@@ -44,7 +44,7 @@ Browser → Next.js (apps/web)
 
 - **Monorepo boundary:** UI and non-React exports are split in `@repo/ui` so the API stays free of React.
 - **Env per app:** `.env` files live next to each app (`apps/api`, `apps/web`), not at the repo root, to avoid accidental cross-app leakage.
-- **Boilerplate scope:** No auth, no production deploy pipeline; health + demo validation routes illustrate patterns only.
+- **Boilerplate scope:** No production deploy pipeline; health + sample validation routes illustrate patterns.
 
 ## Constraints
 
