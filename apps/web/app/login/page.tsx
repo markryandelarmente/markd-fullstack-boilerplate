@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
 
@@ -52,40 +52,32 @@ export default function LoginPage(): ReactElement {
           <CardContent>
             <form onSubmit={(e) => void handleSubmit(onSubmit)(e)}>
               <FieldGroup>
-                <Field>
+                <Field data-invalid={!!errors.email}>
                   <FieldLabel htmlFor="email">Email</FieldLabel>
                   <Input
                     id="email"
                     type="email"
+                    aria-invalid={!!errors.email}
                     placeholder="you@example.com"
                     {...register('email')}
                   />
-                  {errors.email && (
-                    <FieldDescription className="text-destructive">
-                      {errors.email.message}
-                    </FieldDescription>
-                  )}
+                  <FieldError errors={[errors.email]} />
                 </Field>
 
-                <Field>
+                <Field data-invalid={!!errors.password}>
                   <FieldLabel htmlFor="password">Password</FieldLabel>
                   <Input
                     id="password"
                     type="password"
+                    aria-invalid={!!errors.password}
                     placeholder="Your password"
                     {...register('password')}
                   />
-                  {errors.password && (
-                    <FieldDescription className="text-destructive">
-                      {errors.password.message}
-                    </FieldDescription>
-                  )}
+                  <FieldError errors={[errors.password]} />
                 </Field>
 
                 {errors.root && (
-                  <FieldDescription className="text-destructive">
-                    {errors.root.message}
-                  </FieldDescription>
+                  <FieldError>{errors.root.message}</FieldError>
                 )}
 
                 <Field>
