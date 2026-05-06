@@ -48,21 +48,21 @@
 
 > Covers: AC2, AC6
 
-- [ ] [RED] Write failing e2e test: **without** cookie, **`GET`** (or chosen verb) on **`/…/protected-sample`** (exact path TBD) returns **401** (or unified Nest unauthorized response used consistently).
+- [x] [RED] Write failing e2e test: **without** cookie, **`GET`** (or chosen verb) on **`/…/protected-sample`** (exact path TBD) returns **401** (or unified Nest unauthorized response used consistently).
 - [ ] [GREEN] Implement: **session/user** accessor from Better Auth integration (decorators or request pipeline); add **`ProtectedSampleController`** (or extend existing module); register route with **auth required**; keep **`GET /health`** public.
 
 ### Behavior 4 — Protected route accepts authenticated `user`
 
 > Covers: AC2, AC6
 
-- [ ] [RED] Write failing e2e test: **with** session cookie for a **`user`** role account, protected sample route returns **200** (and trivial JSON body if applicable).
+- [x] [RED] Write failing e2e test: **with** session cookie for a **`user`** role account, protected sample route returns **200** (and trivial JSON body if applicable).
 - [ ] [GREEN] Implement: ensure **`role`** is readable on the session/user object used by guards.
 
 ### Behavior 5 — Admin route forbids `user`, allows `admin`
 
 > Covers: AC3, AC6
 
-- [ ] [RED] Write failing e2e tests: (a) authenticated **`user`** → **`GET`** admin sample route returns **403**; (b) authenticated **`admin`** → **200**.
+- [x] [RED] Write failing e2e tests: (a) authenticated **`user`** → **`GET`** admin sample route returns **403**; (b) authenticated **`admin`** → **200**.
 - [ ] [GREEN] Implement: **`RolesGuard`** / **`@Roles('admin')`** (or equivalent); admin sample route module.
 
 ---
