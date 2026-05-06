@@ -18,13 +18,13 @@
 > Covers: AC2 — The interface returns `{ app, close }` and supports typed options for `corsOrigins`, `envDefaults`, and optional `bodyParser`.
 
 - [x] [RED] Write failing test: creating an app through `createE2eApp()` returns an initialized app handle and callable `close` lifecycle function.
-- [ ] [GREEN] Implement: add `apps/api/test/e2e-app.ts` exporting typed `createE2eApp(options?)` that builds `AppModule` test app and returns `{ app, close }`.
+- [x] [GREEN] Implement: add `apps/api/test/e2e-app.ts` exporting typed `createE2eApp(options?)` that builds `AppModule` test app and returns `{ app, close }`.
 
 ### Behavior 2 — Existing e2e caller can run through shared seam
 > Covers: AC5 — `app.e2e-spec.ts`, `auth.e2e-spec.ts`, and `authz.e2e-spec.ts` are migrated to use the shared module.
 
 - [x] [RED] Write failing test: `apps/api/test/app.e2e-spec.ts` uses only `createE2eApp()` for bootstrap and still passes endpoint assertions.
-- [ ] [GREEN] Implement: migrate `apps/api/test/app.e2e-spec.ts` to use the shared bootstrap module and remove local app setup.
+- [x] [GREEN] Implement: migrate `apps/api/test/app.e2e-spec.ts` to use the shared bootstrap module and remove local app setup.
 
 ---
 
