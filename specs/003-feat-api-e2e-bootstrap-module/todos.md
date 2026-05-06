@@ -34,14 +34,14 @@
 ### Behavior 3 — Bootstrap validates required env and fails clearly when unresolved
 > Covers: AC3 — The module applies env defaults, validates required env keys before app init, and throws clear errors when unresolved.
 
-- [ ] [RED] Write failing test: bootstrap throws actionable error when required keys remain unresolved after applying defaults.
+- [x] [RED] Write failing test: bootstrap throws actionable error when required keys remain unresolved after applying defaults.
 - [ ] [GREEN] Implement: add required-env resolution and explicit validation error handling in `apps/api/test/e2e-app.ts`.
 
 ### Behavior 4 — Bootstrap configures CORS and global validation consistently
 > Covers: AC4 — The module initializes `AppModule`, enables CORS with credentials and configured origins, and applies global `ZodValidationPipe`.
 > Covers: AC7 — Focused contract tests verify bootstrap outcomes (init success, CORS behavior, validation active, unresolved-env failure mode).
 
-- [ ] [RED] Write failing contract tests: assert init success, normalized configured origins with credentials enabled, and request validation behavior through HTTP endpoints.
+- [x] [RED] Write failing contract tests: assert init success, normalized configured origins with credentials enabled, and request validation behavior through HTTP endpoints.
 - [ ] [GREEN] Implement: finalize CORS normalization and global `ZodValidationPipe` application in shared bootstrap until contract tests pass.
 
 ---
