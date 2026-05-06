@@ -52,13 +52,13 @@
 ### Behavior 5 — Auth e2e specs use shared bootstrap seam
 > Covers: AC5 — `app.e2e-spec.ts`, `auth.e2e-spec.ts`, and `authz.e2e-spec.ts` are migrated to use the shared module.
 
-- [ ] [RED] Write failing test: `auth.e2e-spec.ts` and `authz.e2e-spec.ts` compile and run with shared bootstrap calls and unchanged behavior assertions.
+- [x] [RED] Write failing test: `auth.e2e-spec.ts` and `authz.e2e-spec.ts` compile and run with shared bootstrap calls and unchanged behavior assertions.
 - [ ] [GREEN] Implement: migrate `apps/api/test/auth.e2e-spec.ts` and `apps/api/test/authz.e2e-spec.ts` to `createE2eApp(options?)`.
 
 ### Behavior 6 — Duplicate setup blocks are deleted from all target specs
 > Covers: AC6 — Duplicated `beforeAll` env setup, `beforeEach` app/CORS/pipe setup, and `afterEach` close blocks are removed from those three specs.
 
-- [ ] [RED] Write failing check: no target spec contains duplicated bootstrap setup blocks once migration is complete.
+- [x] [RED] Write failing check: no target spec contains duplicated bootstrap setup blocks once migration is complete.
 - [ ] [GREEN] Implement: remove remaining duplicated `beforeAll`/`beforeEach`/`afterEach` bootstrap logic from the three target specs.
 
 ---
