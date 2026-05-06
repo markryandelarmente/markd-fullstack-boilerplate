@@ -76,6 +76,16 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 - Nest integration package (e.g. community **`nestjs-better-auth`** or current recommended integration)—record exact package in implementation and lockfile.
 - **`better-auth` client** (or documented fetch patterns) in `apps/web` for sign-up/sign-in and session reads.
 - **Playwright** (dev dependency in `apps/web` or workspace root per repo convention).
+- **`react-hook-form`**, **`@hookform/resolvers`**, **`zod`** in `apps/web` for form state and validation.
+
+### Web Form Convention (`apps/web`)
+
+All forms must use the **shadcn + react-hook-form** pattern (documented in `apps/web/AGENTS.md`):
+- **Layout**: `Card` / `CardHeader` / `CardContent`
+- **Fields**: `Field` / `FieldGroup` / `FieldLabel` / `FieldDescription` from `@/components/ui/field`
+- **Inputs**: `Input` from `@/components/ui/input`
+- **State & validation**: `useForm` + zod schema + `@hookform/resolvers/zod`
+- No manual `useState` per-field pattern.
 
 ## Edge Cases & Error Handling
 
@@ -100,3 +110,4 @@ Add **authentication and authorization** with **Better Auth** running **only in 
 | Date | Change |
 |------|--------|
 | 2026-05-06 | **`pnpm test:watch`**: root runs **`pnpm --filter @repo/api`** Jest **`--watch`** on unit tests (Turbo skipped so watch keystrokes get a TTY); e2e still **`pnpm test`**. |
+| 2026-05-06 | **Web form convention**: all `apps/web` forms must use shadcn Card/Field layout + `react-hook-form` + zod validation; convention documented in `apps/web/AGENTS.md`; `pages/register.tsx` and `pages/login.tsx` refactored accordingly. |

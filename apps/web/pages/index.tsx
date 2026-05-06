@@ -1,6 +1,7 @@
 import type { HealthPayload } from '@repo/types';
 import { HelloCard } from '@repo/ui';
 import { formatGreeting } from '@repo/utils';
+import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,20 @@ export default function Home(): ReactElement {
           <Button type="button" variant="outline">
             Outline
           </Button>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3 border-t border-neutral-100 pt-4 text-sm">
+          <Link href="/login" className="text-neutral-600 underline hover:text-neutral-900">
+            Sign in
+          </Link>
+          <Link href="/register" className="text-neutral-600 underline hover:text-neutral-900">
+            Register
+          </Link>
+          <Link href="/protected" className="text-neutral-600 underline hover:text-neutral-900">
+            Protected
+          </Link>
+          <Link href="/admin" className="text-neutral-600 underline hover:text-neutral-900">
+            Admin
+          </Link>
         </div>
       </HelloCard>
     </main>

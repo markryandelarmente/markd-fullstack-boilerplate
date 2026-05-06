@@ -75,20 +75,29 @@
 
 > Covers: AC1 (partial), AC5, AC8 (partial), AC9
 
-- [ ] [GREEN] Implement: **`pages/register.tsx`** (or route folder) and **`pages/login.tsx`** — forms post to Better Auth endpoints on the API origin; surface success/error states; **no Prisma** in web.
-- [ ] [GREEN] Implement: shared **`lib/auth-client.ts`** (name as fits) wrapping **`better-auth`** client **`baseURL`** = public API URL.
+- [x] [GREEN] Implement: **`pages/register.tsx`** (or route folder) and **`pages/login.tsx`** — forms post to Better Auth endpoints on the API origin; surface success/error states; **no Prisma** in web.
+- [x] [GREEN] Implement: shared **`lib/auth-client.ts`** (name as fits) wrapping **`better-auth`** client **`baseURL`** = public API URL.
 
 ### Behavior 7 — Protected and admin proof UX
 
 > Covers: AC5
 
-- [ ] [GREEN] Implement: **`pages/protected.tsx`** — unauthenticated users redirected to **`/login`** or shown blocked state (pick one pattern and use consistently); authenticated **`user`** sees success content.
-- [ ] [GREEN] Implement: **`pages/admin.tsx`** (or **`/admin`**) — **`user`** sees **403**/forbidden message or redirect; **`admin`** sees success content (client may call admin sample API or infer via session role if exposed).
+- [x] [GREEN] Implement: **`pages/protected.tsx`** — unauthenticated users redirected to **`/login`** or shown blocked state (pick one pattern and use consistently); authenticated **`user`** sees success content.
+- [x] [GREEN] Implement: **`pages/admin.tsx`** (or **`/admin`**) — **`user`** sees **403**/forbidden message or redirect; **`admin`** sees success content (client may call admin sample API or infer via session role if exposed).
 
 ### Infrastructure / Phase 3
 
-- [ ] Update **`apps/web/.env.example`** with **`NEXT_PUBLIC_API_URL`** (and any client-side auth-related keys required).
-- [ ] Optional: add navigation links from **`pages/index.tsx`** to **`/login`**, **`/register`**, proof routes.
+- [x] Update **`apps/web/.env.example`** with **`NEXT_PUBLIC_API_URL`** (and any client-side auth-related keys required).
+- [x] Optional: add navigation links from **`pages/index.tsx`** to **`/login`**, **`/register`**, proof routes.
+
+### Iteration (2026-05-06) — shadcn form convention
+
+- [x] Install **`react-hook-form`**, **`@hookform/resolvers`** in `apps/web`; confirm `zod` is present.
+- [x] Create **`apps/web/components/ui/card.tsx`** (shadcn `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`).
+- [x] Create **`apps/web/components/ui/input.tsx`** (shadcn `Input`).
+- [x] Create **`apps/web/components/ui/field.tsx`** (`Field`, `FieldGroup`, `FieldLabel`, `FieldDescription` primitives).
+- [x] Rewrite **`pages/register.tsx`** using Card layout + `Field`/`FieldGroup` + `react-hook-form` + zod schema.
+- [x] Rewrite **`pages/login.tsx`** using Card layout + `Field`/`FieldGroup` + `react-hook-form` + zod schema.
 
 ---
 
