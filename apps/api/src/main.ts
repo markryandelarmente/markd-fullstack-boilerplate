@@ -1,29 +1,20 @@
 import 'reflect-metadata';
-import { config as loadEnv } from 'dotenv';
-import { resolve } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 
-loadEnv({ path: resolve(__dirname, '../.env') });
-import { ZodValidationPipe } from 'nestjs-zod';
 import { AppModule } from './app.module';
+import { configureApp } from './common/bootstrap/configure-app';
+import { ApiConfigService } from './config/api-config.service';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, {
     bodyParser: false,
+    bufferLogs: true,
   });
-  app.useGlobalPipes(new ZodValidationPipe());
+  const apiConfig = app.get(ApiConfigService);
 
-  const origins = (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  app.enableCors({
-    origin: origins,
-    credentials: true,
-  });
+  configureApp(app, apiConfig);
 
-  const port = process.env.PORT ?? 4000;
-  await app.listen(port);
+  await app.listen(apiConfig.port);
 }
 
 void bootstrap();

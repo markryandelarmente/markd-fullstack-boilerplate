@@ -66,18 +66,46 @@ Set up a production-ready monorepo boilerplate using Turborepo and PNPM workspac
 ├── apps/
 │   ├── api/                     # NestJS backend
 │   │   ├── src/
-│   │   │   ├── main.ts
 │   │   │   ├── app.module.ts
-│   │   │   └── health/
-│   │   │       ├── health.controller.ts
-│   │   │       └── health.controller.spec.ts
+│   │   │   ├── main.ts
+│   │   │   ├── common/
+│   │   │   │   ├── bootstrap/
+│   │   │   │   │   └── configure-app.ts
+│   │   │   │   └── filters/
+│   │   │   │       └── api-exception.filter.ts
+│   │   │   ├── config/
+│   │   │   │   ├── api-config.module.ts
+│   │   │   │   ├── api-config.service.ts
+│   │   │   │   ├── app.config.ts
+│   │   │   │   └── env.validation.ts
+│   │   │   ├── modules/
+│   │   │   │   ├── auth/
+│   │   │   │   │   ├── allow-anonymous.decorator.ts
+│   │   │   │   │   └── auth.module.ts
+│   │   │   │   ├── health/
+│   │   │   │   │   ├── health.controller.spec.ts
+│   │   │   │   │   ├── health.controller.ts
+│   │   │   │   │   ├── health.module.ts
+│   │   │   │   │   └── health.service.ts
+│   │   │   │   └── sample/
+│   │   │   │       ├── dto/
+│   │   │   │       │   └── validate-body.dto.ts
+│   │   │   │       ├── sample.controller.ts
+│   │   │   │       ├── sample.module.ts
+│   │   │   │       └── sample.service.ts
+│   │   │   └── prisma/
+│   │   │       ├── prisma.module.ts
+│   │   │       └── prisma.service.ts
 │   │   ├── test/
-│   │   │   └── health.e2e-spec.ts
+│   │   │   ├── app.e2e-spec.ts
+│   │   │   ├── auth.e2e-spec.ts
+│   │   │   ├── authz.e2e-spec.ts
+│   │   │   └── e2e-app.ts
 │   │   ├── prisma/
-│   │   │   ├── schema.prisma
+│   │   │   ├── schema/
 │   │   │   └── seed.ts
 │   │   ├── .env.example
-│   │   ├── jest.config.ts
+│   │   ├── jest.config.cjs
 │   │   └── package.json
 │   └── web/
 │       ├── app/
@@ -103,7 +131,7 @@ Set up a production-ready monorepo boilerplate using Turborepo and PNPM workspac
 
 ### Data / Schema Changes
 
-Prisma schema in `apps/api/prisma/schema.prisma`:
+Prisma schema in `apps/api/prisma/schema/`:
 
 ```prisma
 model User {

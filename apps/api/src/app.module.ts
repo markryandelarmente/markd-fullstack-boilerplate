@@ -1,14 +1,16 @@
 import { Module } from '@nestjs/common';
-import { AuthModule } from '@thallesp/nestjs-better-auth';
-import { auth } from './auth';
-import { HealthModule } from './health/health.module';
+
+import { ApiConfigModule } from './config/api-config.module';
+import { ApiAuthModule } from './modules/auth/auth.module';
+import { HealthModule } from './modules/health/health.module';
+import { SampleModule } from './modules/sample/sample.module';
 import { PrismaModule } from './prisma/prisma.module';
-import { SampleModule } from './sample/sample.module';
 
 @Module({
   imports: [
+    ApiConfigModule,
     PrismaModule,
-    AuthModule.forRoot({ auth }),
+    ApiAuthModule,
     HealthModule,
     SampleModule,
   ],

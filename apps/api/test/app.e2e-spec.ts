@@ -22,7 +22,12 @@ describe('API (e2e)', () => {
   });
 
   it('POST /sample/validate returns 400 for invalid body', async () => {
-    await request(app.getHttpServer()).post('/sample/validate').send({}).expect(400);
+    const res = await request(app.getHttpServer()).post('/sample/validate').send({}).expect(400);
+
+    expect(res.body.statusCode).toBe(400);
+    expect(res.body.path).toBe('/sample/validate');
+    expect(res.body).toHaveProperty('timestamp');
+    expect(res.body).toHaveProperty('error');
   });
 
   it('POST /sample/validate returns 200 for valid body', async () => {

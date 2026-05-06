@@ -1,15 +1,13 @@
 import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
-import { Roles, Session } from '@thallesp/nestjs-better-auth';
-import type { UserSession } from '@thallesp/nestjs-better-auth';
+import {
+  Roles,
+  Session,
+  type UserSession,
+} from '@thallesp/nestjs-better-auth';
+
 import { AllowAnonymous } from '../auth/allow-anonymous.decorator';
-import { createZodDto } from 'nestjs-zod';
-import { z } from 'zod';
-
-const ValidateBodySchema = z.object({
-  name: z.string().min(1),
-});
-
-class ValidateBodyDto extends createZodDto(ValidateBodySchema) {}
+import { ValidateBodyDto } from './dto/validate-body.dto';
+import { SampleService } from './sample.service';
 
 /**
  * Sample routes demonstrating auth enforcement.
@@ -20,29 +18,23 @@ class ValidateBodyDto extends createZodDto(ValidateBodySchema) {}
  */
 @Controller('sample')
 export class SampleController {
+  constructor(private readonly sampleService: SampleService) {}
+
   @AllowAnonymous()
   @Post('validate')
   @HttpCode(200)
   validate(@Body() body: ValidateBodyDto): { ok: true; name: string } {
-    return { ok: true, name: body.name };
+    return this.sampleService.validateName(body.name);
   }
 
   @Get('protected')
-  getProtected(
-    @Session() session: UserSession,
-  ): { message: string; email: string } {
-    return {
-      message: 'Authenticated access granted.',
-      email: session.user.email,
-    };
+  getProtected(@Session() session: UserSession): { message: string; email: string } {
+    return this.sampleService.getProtectedSession(session);
   }
 
   @Roles(['admin'])
   @Get('admin')
   getAdmin(@Session() session: UserSession): { message: string; email: string } {
-    return {
-      message: 'Admin access granted.',
-      email: session.user.email,
-    };
+    return this.sampleService.getAdminSession(session);
   }
 }

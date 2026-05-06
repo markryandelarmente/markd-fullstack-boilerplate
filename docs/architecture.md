@@ -9,7 +9,7 @@ This repository is a **Turborepo + PNPM** monorepo. A **Next.js** app (`apps/web
 | App | Role |
 |-----|------|
 | **Web** (`apps/web`) | App Router UI, Tailwind, and consumption of `@repo/ui`, `@repo/types`, and `@repo/utils`. Optional future calls to the API via HTTP (e.g. `NEXT_PUBLIC_API_URL`). |
-| **API** (`apps/api`) | HTTP API (NestJS), global Zod validation (`nestjs-zod`), Prisma + `@prisma/adapter-pg` to Postgres. Owns migrations and seed under `apps/api/prisma/`. |
+| **API** (`apps/api`) | HTTP API (NestJS) with shared `config/`, `common/`, and feature-module structure, global Zod validation (`nestjs-zod`), consistent HTTP error envelopes, and Prisma + `@prisma/adapter-pg` to Postgres. Owns migrations and seed under `apps/api/prisma/`. |
 
 Feature-level notes: [[apps/web/features/boilerplate]], [[apps/api/features/boilerplate]].
 
@@ -33,6 +33,27 @@ Browser → Next.js (apps/web)
 
 - **Postgres** is expected for local dev via root **`docker-compose.yml`** (host port **55432**).
 - **Prisma ORM 7**: CLI URL and migrations are driven by **`apps/api/prisma.config.ts`**; the schema datasource does not embed `url`. Runtime `PrismaClient` uses **`DATABASE_URL`** and the pg adapter.
+
+## API structure
+
+`apps/api/src` is organized by responsibility:
+
+- `config/` owns env validation, typed config loading, and the shared `ApiConfigService`.
+- `common/` owns bootstrap and cross-cutting HTTP concerns such as the shared exception filter.
+- `modules/` owns feature code (`auth`, `health`, `sample`) with thin controllers and injectable services.
+- `prisma/` owns the application Prisma service/module used by both Nest providers and Better Auth wiring.
+
+The runtime flow is:
+
+```text
+ConfigModule + ApiConfigService
+    ↓
+AppModule
+    ├─ common bootstrap (pipes, filter, CORS)
+    ├─ ApiAuthModule → Better Auth + shared PrismaService
+    ├─ HealthModule → HealthController → HealthService
+    └─ SampleModule → SampleController → SampleService
+```
 
 ## Build and task graph
 

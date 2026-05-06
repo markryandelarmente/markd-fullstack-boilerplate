@@ -2,7 +2,7 @@
 
 ## Role
 
-Provides a minimal NestJS HTTP API with health checks, a Zod-validated sample route, and Prisma wired for Postgres.
+Provides a NestJS HTTP API scaffold with shared config/bootstrap infrastructure, service-backed feature modules, health checks, a Zod-validated sample route, and Prisma wired for Postgres.
 
 ## User story
 
@@ -12,7 +12,7 @@ As a developer, I want a working API scaffold with tests and database tooling, s
 
 1. Client sends `GET /health` and receives `{ "status": "ok" }`.
 2. Client sends `POST /sample/validate` with JSON `{ "name": string }`; invalid bodies receive `400`, valid bodies receive `200` with `{ ok: true, name }`.
-3. With `DATABASE_URL` set and Postgres available, the app boots and Prisma connects on module init.
+3. With `DATABASE_URL` set and Postgres available, the app boots through the shared config/bootstrap layer and Prisma connects on module init.
 
 ## Endpoints
 
@@ -22,9 +22,13 @@ As a developer, I want a working API scaffold with tests and database tooling, s
 ## Current capabilities
 
 - [x] Health JSON payload aligned with shared `HealthPayload` / types package
+- [x] `config/`, `common/`, and feature-module layout under `apps/api/src`
+- [x] Shared `ApiConfigService` centralizes validated env/config access
 - [x] Global Zod validation pipe (`nestjs-zod`)
+- [x] Shared HTTP bootstrap configures validation, CORS, and a consistent exception filter
 - [x] Prisma service with Postgres adapter; migrations and seed stub
 - [x] Prisma schema organized as native domain-based multi-file schema (`core`, `users`, `auth`) with zero migration drift
+- [x] Thin controllers backed by feature services for `health` and `sample`
 - [x] Jest unit test (health controller) and Supertest e2e (health + sample validate)
 
 ## Related specs

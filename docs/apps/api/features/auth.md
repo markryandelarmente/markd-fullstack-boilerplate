@@ -25,10 +25,12 @@ As an application client, I want to sign up/sign in and access protected API rou
 ## Current capabilities
 
 - [x] Better Auth mounted at `/api/auth/*` with Prisma adapter
+- [x] Auth wiring isolated in `apps/api/src/modules/auth` instead of root-level runtime files
 - [x] Email/password auth enabled with cookie sessions
 - [x] Role field (`user`/`admin`) on users and admin-only authorization route
+- [x] Better Auth shares the app-owned Prisma service and validated config layer
 - [x] Auth + authz e2e coverage with Supertest and cookie-based flows
-- [x] Shared API e2e bootstrap module (`createE2eApp`) centralizes test app initialization, env defaults/validation, and CORS setup
+- [x] Shared API e2e bootstrap module (`createE2eApp`) centralizes test app initialization, env defaults/validation, and shared HTTP bootstrap setup
 - [x] Optional env-driven admin seed (`SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`)
 - [x] API-only CI auth verification strategy cleanup completed (no web Playwright dependency)
 

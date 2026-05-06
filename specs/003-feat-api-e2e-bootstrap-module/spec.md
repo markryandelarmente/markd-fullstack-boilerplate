@@ -8,7 +8,7 @@
 ---
 
 ## Overview
-API e2e tests currently repeat the same Nest bootstrap setup across multiple spec files. This feature introduces a shared `createE2eApp(options?)` module that centralizes app initialization, CORS setup, validation pipe setup, and required environment defaults/validation. The goal is to increase test locality and reduce shallow boilerplate in endpoint behavior specs.
+API e2e tests currently repeat the same Nest bootstrap setup across multiple spec files. This feature introduces a shared `createE2eApp(options?)` module that centralizes app initialization, shared HTTP bootstrap setup, and required environment defaults/validation. The goal is to increase test locality and reduce shallow boilerplate in endpoint behavior specs.
 
 ## Goals
 - Provide a single deep interface for API e2e app bootstrap.
@@ -19,7 +19,7 @@ API e2e tests currently repeat the same Nest bootstrap setup across multiple spe
 - [ ] A shared e2e bootstrap module exists under `apps/api/test/` exposing `createE2eApp(options?)`.
 - [ ] The interface returns `{ app, close }` and supports typed options for `corsOrigins`, `envDefaults`, and optional `bodyParser`.
 - [ ] The module applies env defaults, validates required env keys before app init, and throws clear errors when unresolved.
-- [ ] The module initializes `AppModule`, enables CORS with credentials and configured origins, and applies global `ZodValidationPipe`.
+- [ ] The module initializes `AppModule`, applies the shared API bootstrap (`configureApp`) so CORS, global `ZodValidationPipe`, and exception filter behavior stay aligned with production.
 - [ ] `app.e2e-spec.ts`, `auth.e2e-spec.ts`, and `authz.e2e-spec.ts` are migrated to use the shared module.
 - [ ] Duplicated `beforeAll` env setup, `beforeEach` app/CORS/pipe setup, and `afterEach` close blocks are removed from those three specs.
 - [ ] Focused contract tests verify bootstrap outcomes (init success, CORS behavior, validation active, unresolved-env failure mode).
@@ -56,7 +56,7 @@ None (no production HTTP contract changes).
 ### Dependencies
 - NestJS testing utilities (`@nestjs/testing`, `INestApplication`)
 - `AppModule` from `apps/api/src/app.module`
-- `nestjs-zod` (`ZodValidationPipe`)
+- Shared bootstrap helper from `apps/api/src/common/bootstrap/configure-app.ts`
 - Existing environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `CORS_ORIGIN`
 
 ## Edge Cases & Error Handling
