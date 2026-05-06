@@ -102,6 +102,7 @@ pnpm --filter @repo/web dev
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:watch   # API unit + e2e Jest watch — runs via pnpm (not Turbo) so keystrokes work; needs Postgres for e2e
 pnpm build
 ```
 

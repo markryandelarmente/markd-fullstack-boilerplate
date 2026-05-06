@@ -1,11 +1,15 @@
 {
+  "displayName": "e2e",
   "moduleFileExtensions": ["js", "json", "ts"],
   "rootDir": ".",
   "testEnvironment": "node",
   "testMatch": ["<rootDir>/test/**/*.e2e-spec.ts"],
   "transform": {
-    "^.+\\.(t|j)s$": "@swc/jest"
+    "^.+\\.(t|j)s$": "@swc/jest",
+    "^.+\\.mjs$": "@swc/jest"
   },
+  "transformIgnorePatterns": ["nonexistent-to-never-exclude-node-modules-from-transform-jest-zqx9"],
   "watchman": false,
-  "maxWorkers": 1
+  "maxWorkers": 1,
+  "forceExit": true
 }

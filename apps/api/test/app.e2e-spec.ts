@@ -11,6 +11,11 @@ describe('API (e2e)', () => {
     process.env.DATABASE_URL =
       process.env.DATABASE_URL ??
       'postgresql://postgres:postgres@localhost:55432/starter?schema=public';
+    process.env.BETTER_AUTH_SECRET =
+      process.env.BETTER_AUTH_SECRET ??
+      '01234567890123456789012345678901-test-secret-dev-only';
+    process.env.BETTER_AUTH_URL = process.env.BETTER_AUTH_URL ?? 'http://127.0.0.1';
+    process.env.CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
   });
 
   beforeEach(async () => {
@@ -18,8 +23,18 @@ describe('API (e2e)', () => {
       imports: [AppModule],
     }).compile();
 
-    app = moduleFixture.createNestApplication();
+    app = moduleFixture.createNestApplication({ bodyParser: false });
     app.useGlobalPipes(new ZodValidationPipe());
+
+    const origins = (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    app.enableCors({
+      origin: origins,
+      credentials: true,
+    });
+
     await app.init();
   });
 
