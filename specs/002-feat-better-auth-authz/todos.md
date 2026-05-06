@@ -110,15 +110,15 @@
 > Covers: AC4, AC8
 
 - [x] [RED] Write failing test or scripted check: with **`SEED_ADMIN_EMAIL`** / **`SEED_ADMIN_PASSWORD`** (exact names TBD) **unset**, **`pnpm --filter @repo/api db:seed`** exits **0** and does **not** create partial records; with vars **set**, seed creates **one** **`admin`** user (idempotent or documented re-run behavior).
-- [ ] [GREEN] Implement: extend **`apps/api/prisma/seed.ts`** to hash password **via Better Auth–compatible** hashing or create user through documented API (avoid inconsistent password hashes).
+- [x] [GREEN] Implement: extend **`apps/api/prisma/seed.ts`** to hash password **via Better Auth–compatible** hashing or create user through documented API (avoid inconsistent password hashes).
 
 ### Behavior 9 — Document configuration
 
 > Covers: AC8
 
-- [ ] [GREEN] Update **`apps/api/.env.example`**: **`DATABASE_URL`**, **`PORT`**, **`BETTER_AUTH_SECRET`**, web origin / **`CORS_ORIGIN`** (or multi-origin list), **`BETTER_AUTH_URL`** / **`AUTH_BASE_URL`** if required, optional **`SEED_ADMIN_*`**.
-- [ ] [GREEN] Update root **`README.md`** (minimal subsection): auth dev setup, cookie cross-origin note, seed admin usage.
-- [ ] [GREEN] Add **`docs/apps/api/features/auth.md`** and **`docs/apps/web/features/auth.md`** per repo workflow (capabilities checklist aligned with spec).
+- [x] [GREEN] Update **`apps/api/.env.example`**: **`DATABASE_URL`**, **`PORT`**, **`BETTER_AUTH_SECRET`**, web origin / **`CORS_ORIGIN`** (or multi-origin list), **`BETTER_AUTH_URL`** / **`AUTH_BASE_URL`** if required, optional **`SEED_ADMIN_*`**.
+- [x] [GREEN] Update root **`README.md`** (minimal subsection): auth dev setup, cookie cross-origin note, seed admin usage.
+- [x] [GREEN] Add **`docs/apps/api/features/auth.md`** and **`docs/apps/web/features/auth.md`** per repo workflow (capabilities checklist aligned with spec).
 
 ---
 

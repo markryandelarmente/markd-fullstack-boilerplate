@@ -50,6 +50,13 @@ cp apps/web/.env.example apps/web/.env
 
 Edit `apps/api/.env` if your Postgres host, port, user, password, or database name differ from the defaults in `.env.example`.
 
+### Auth configuration notes (Better Auth + cookies)
+
+- `apps/web` must point `NEXT_PUBLIC_API_URL` to the API origin (default `http://localhost:4000`).
+- `apps/api` must allow the web origin in `CORS_ORIGIN` and set `BETTER_AUTH_URL` to the API base URL.
+- Browser auth calls are cross-origin and credentialed (`credentials: "include"`), so cookie/session behavior depends on matching these origins.
+- Optional seed admin: set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `apps/api/.env` before running `pnpm --filter @repo/api db:seed`; if either is missing, the seed script exits without creating an admin.
+
 ### 3. Start Postgres (Docker Compose)
 
 ```bash

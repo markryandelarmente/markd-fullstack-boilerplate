@@ -1,0 +1,38 @@
+# Auth (API)
+
+## Role
+
+Provides Better Auth session-based authentication and role-based authorization (`user` and `admin`) for the NestJS API.
+
+## User story
+
+As an application client, I want to sign up/sign in and access protected API routes based on my role, so that only authenticated and authorized users can access sensitive endpoints.
+
+## User flow (API)
+
+1. Client calls `POST /api/auth/sign-up/email` or sign-in endpoints and receives a session cookie.
+2. Client calls `GET /api/auth/get-session` with the cookie to retrieve the authenticated user/session.
+3. Client calls `GET /sample/protected`; unauthenticated requests return `401`, authenticated requests return `200`.
+4. Client calls `GET /sample/admin`; authenticated non-admin requests return `403`, admin requests return `200`.
+
+## Endpoints
+
+- `POST /api/auth/sign-up/email` — Creates an email/password account and sets session cookie.
+- `GET /api/auth/get-session` — Returns current session/user from cookie.
+- `GET /sample/protected` — Requires authenticated session.
+- `GET /sample/admin` — Requires authenticated session with `role=admin`.
+
+## Current capabilities
+
+- [x] Better Auth mounted at `/api/auth/*` with Prisma adapter
+- [x] Email/password auth enabled with cookie sessions
+- [x] Role field (`user`/`admin`) on users and admin-only authorization route
+- [x] Auth + authz e2e coverage with Supertest and cookie-based flows
+- [x] Optional env-driven admin seed (`SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`)
+- [ ] Playwright/CI end-to-end auth verification completed
+
+## Related specs
+
+- 002-feat-better-auth-authz
+
+#module #api-auth #in-progress
