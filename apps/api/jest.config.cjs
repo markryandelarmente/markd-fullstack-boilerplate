@@ -1,13 +1,13 @@
 /** @type {import('jest').Config} */
 module.exports = {
   displayName: 'unit',
-  moduleFileExtensions: ['js', 'json', 'ts'],
+  moduleFileExtensions: ['js', 'json', 'ts', 'tsx'],
   rootDir: 'src',
   testRegex: '.*\\.spec\\.ts$',
   transform: {
-    '^.+\\.(t|j)s$': '@swc/jest',
+    '^.+\\.(t|j)sx?$': '@swc/jest',
   },
-  collectCoverageFrom: ['**/*.(t|j)s'],
+  collectCoverageFrom: ['**/*.ts', '**/*.tsx', '**/*.js'],
   coverageDirectory: '../coverage',
   testEnvironment: 'node',
   watchman: false,

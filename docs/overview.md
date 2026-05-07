@@ -16,6 +16,7 @@ Monorepo boilerplate for full-stack TypeScript apps: a NestJS API with Prisma an
 - [[apps/web/features/auth]] — Web auth flows and proof pages #done
 - [[apps/api/features/boilerplate]] — NestJS backend #done
 - [[apps/api/features/auth]] — API auth sessions and role guards #done
+- [[apps/api/features/mail]] — Resend + React Email transactional mail #done
 
 ## Packages
 

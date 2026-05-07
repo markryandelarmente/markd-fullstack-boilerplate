@@ -4,7 +4,19 @@ import { Test } from '@nestjs/testing';
 import { configureApp } from '../src/common/bootstrap/configure-app';
 import { ApiConfigService } from '../src/config/api-config.service';
 
-type EnvDefaults = Partial<Record<'DATABASE_URL' | 'BETTER_AUTH_SECRET' | 'BETTER_AUTH_URL' | 'CORS_ORIGIN' | 'PORT', string>>;
+type EnvDefaults = Partial<
+  Record<
+    | 'DATABASE_URL'
+    | 'BETTER_AUTH_SECRET'
+    | 'BETTER_AUTH_URL'
+    | 'CORS_ORIGIN'
+    | 'PORT'
+    | 'RESEND_API_KEY'
+    | 'MAIL_FROM_EMAIL'
+    | 'MAIL_FROM_NAME',
+    string
+  >
+>;
 
 export interface CreateE2eAppOptions {
   corsOrigins?: string[];
@@ -23,12 +35,17 @@ const DEFAULT_ENV: Record<keyof EnvDefaults, string> = {
   BETTER_AUTH_URL: 'http://127.0.0.1',
   CORS_ORIGIN: 'http://localhost:3000',
   PORT: '4000',
+  RESEND_API_KEY: 're_e2e_placeholder_not_a_real_key',
+  MAIL_FROM_EMAIL: 'onboarding@resend.dev',
+  MAIL_FROM_NAME: '',
 };
 
 const REQUIRED_ENV_KEYS: Array<keyof EnvDefaults> = [
   'DATABASE_URL',
   'BETTER_AUTH_SECRET',
   'BETTER_AUTH_URL',
+  'RESEND_API_KEY',
+  'MAIL_FROM_EMAIL',
 ];
 
 export async function createE2eApp(options: CreateE2eAppOptions = {}): Promise<E2eAppHandle> {

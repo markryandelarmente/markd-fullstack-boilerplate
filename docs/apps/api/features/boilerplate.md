@@ -30,10 +30,12 @@ As a developer, I want a working API scaffold with tests and database tooling, s
 - [x] Prisma schema organized as native domain-based multi-file schema (`core`, `users`, `auth`) with zero migration drift
 - [x] Thin controllers backed by feature services for `health` and `sample`
 - [x] Jest unit test (health controller) and Supertest e2e (health + sample validate)
+- [x] [[apps/api/features/mail]] — transactional mail (`MailerModule` / Resend + React Email) with required mail env at boot
 
 ## Related specs
 
 - 001-feat-turborepo-monorepo-boilerplate
 - 004-feat-prisma-domain-schema-structure
+- 006-feat-resend-mailer-react-email
 
 #module #api-boilerplate #done

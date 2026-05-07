@@ -33,6 +33,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/starter?schema=public
       BETTER_AUTH_SECRET: ci-secret-012345678901234567890123456789
       BETTER_AUTH_URL: http://127.0.0.1:4000
+      RESEND_API_KEY: re_ci_placeholder_not_a_real_key
+      MAIL_FROM_EMAIL: onboarding@resend.dev
       CORS_ORIGIN: http://127.0.0.1:3000
       NEXT_PUBLIC_API_URL: http://127.0.0.1:4000
       SEED_ADMIN_EMAIL: seed-admin@example.com

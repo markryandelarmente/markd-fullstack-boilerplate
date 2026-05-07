@@ -28,4 +28,8 @@ export class ApiConfigService {
   get auth(): ApiRuntimeConfig['auth'] {
     return this.api.auth;
   }
+
+  get mail(): ApiRuntimeConfig['mail'] {
+    return this.api.mail;
+  }
 }

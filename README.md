@@ -45,7 +45,7 @@ cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
-- **`apps/api/.env`** — **`DATABASE_URL` is required.** If it is missing, the API fails on startup when Prisma initializes.
+- **`apps/api/.env`** — **`DATABASE_URL`**, **`RESEND_API_KEY`**, and **`MAIL_FROM_EMAIL`** are required at API boot (see `apps/api/.env.example`). If `DATABASE_URL` is missing, the API fails when Prisma initializes; if mail env vars are missing, config validation fails on startup.
 - **`apps/web/.env`** — Optional for the starter home page; use it for `NEXT_PUBLIC_*` variables (see `apps/web/.env.example`).
 
 Edit `apps/api/.env` if your Postgres host, port, user, password, or database name differ from the defaults in `.env.example`.
@@ -56,6 +56,11 @@ Edit `apps/api/.env` if your Postgres host, port, user, password, or database na
 - `apps/api` must allow the web origin in `CORS_ORIGIN` and set `BETTER_AUTH_URL` to the API base URL.
 - Browser auth calls are cross-origin and credentialed (`credentials: "include"`), so cookie/session behavior depends on matching these origins.
 - Optional seed admin: set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `apps/api/.env` before running `pnpm --filter @repo/api db:seed`; if either is missing, the seed script exits without creating an admin.
+
+### Transactional email (Resend)
+
+- **`RESEND_API_KEY`** and **`MAIL_FROM_EMAIL`** must be non-empty so the API can load config. Use a real Resend API key and a **verified** sender (or Resend’s onboarding address) for actual sends.
+- **CI:** `.github/workflows/ci.yml` exports placeholder values for `RESEND_API_KEY` and `MAIL_FROM_EMAIL` so forks and pull requests can run tests and builds without storing secrets. Mail unit tests mock Resend and do not send email over the network.
 
 ### 3. Start Postgres (Docker Compose)
 

@@ -8,8 +8,9 @@
     "moduleResolution": "bundler",
     "noEmit": false,
     "declaration": true,
-    "declarationMap": true
+    "declarationMap": true,
+    "jsx": "react-jsx"
   },
-  "include": ["src/**/*.ts", "prisma.config.ts", "prisma/**/*.ts"],
-  "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "prisma.config.ts", "prisma/**/*.ts"],
+  "exclude": ["node_modules", "dist", "test"]
 }
