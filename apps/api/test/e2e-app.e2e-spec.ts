@@ -38,6 +38,33 @@ describe('createE2eApp (e2e)', () => {
     process.env.DATABASE_URL = originalDatabaseUrl;
   });
 
+  it('sets REDIS_URL default when not already in process.env', async () => {
+    const original = process.env.REDIS_URL;
+    delete process.env.REDIS_URL;
+
+    const e2e = await createE2eApp();
+    const redisUrl = process.env.REDIS_URL ?? '';
+    expect(redisUrl.trim().length).toBeGreaterThan(0);
+    await e2e.close();
+
+    process.env.REDIS_URL = original;
+  });
+
+  it('throws when REDIS_URL remains empty for e2e bootstrap', async () => {
+    const original = process.env.REDIS_URL;
+    delete process.env.REDIS_URL;
+
+    await expect(
+      createE2eApp({
+        envDefaults: {
+          REDIS_URL: '',
+        },
+      }),
+    ).rejects.toThrow('Missing required env var: REDIS_URL');
+
+    process.env.REDIS_URL = original;
+  });
+
   it('normalizes configured CORS origins and keeps credentials enabled', async () => {
     const e2e = await createE2eApp({
       corsOrigins: [' http://localhost:3000 ', ''],

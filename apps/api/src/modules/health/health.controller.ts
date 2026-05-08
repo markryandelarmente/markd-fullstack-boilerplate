@@ -1,10 +1,12 @@
 import { Controller, Get, Res } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import type { HealthPayload } from '@repo/types';
 import type { Response } from 'express';
 
 import { AllowAnonymous } from '../auth/allow-anonymous.decorator';
 import { HealthService } from './health.service';
 
+@SkipThrottle()
 @AllowAnonymous()
 @Controller('health')
 export class HealthController {

@@ -17,6 +17,12 @@ export const appConfig = registerAs('api', () => {
     port: env.PORT,
     corsOrigins: splitOrigins(env.CORS_ORIGIN),
     databaseUrl: env.DATABASE_URL,
+    redisUrl: env.REDIS_URL,
+    trustProxy: env.TRUST_PROXY,
+    rateLimit: {
+      max: env.RATE_LIMIT_MAX,
+      ttlMs: env.RATE_LIMIT_TTL_MS,
+    },
     auth: {
       secret: env.BETTER_AUTH_SECRET,
       baseUrl: env.BETTER_AUTH_URL,

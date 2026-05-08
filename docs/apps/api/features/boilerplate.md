@@ -10,9 +10,9 @@ As a developer, I want a working API scaffold with tests and database tooling, s
 
 ## User flow (API)
 
-1. Client sends `GET /health` and receives `{ "status": "ok" }`.
-2. Client sends `POST /sample/validate` with JSON `{ "name": string }`; invalid bodies receive `400`, valid bodies receive `200` with `{ ok: true, name }`.
-3. With `DATABASE_URL` set and Postgres available, the app boots through the shared config/bootstrap layer and Prisma connects on module init.
+1. Client sends `GET /health` and receives `{ "status": "ok" }` (health is not counted toward HTTP rate limits).
+2. Client sends `POST /sample/validate` with JSON `{ "name": string }`; invalid bodies receive `400`, valid bodies receive `200` with `{ ok: true, name }`. Excessive requests from the same client IP receive `429` (Redis-backed global limit; Better Auth routes under `/api/auth` are excluded).
+3. With `DATABASE_URL`, `REDIS_URL`, and Postgres + Redis available, the app boots through the shared config/bootstrap layer; Prisma connects on module init and Redis is pinged before `listen`.
 
 ## Endpoints
 
@@ -31,11 +31,13 @@ As a developer, I want a working API scaffold with tests and database tooling, s
 - [x] Thin controllers backed by feature services for `health` and `sample`
 - [x] Jest unit test (health controller) and Supertest e2e (health + sample validate)
 - [x] [[apps/api/features/mail]] — transactional mail (`MailerModule` / Resend + React Email) with required mail env at boot
+- [x] Global HTTP rate limiting (`@nestjs/throttler`) with Redis storage, env-driven `RATE_LIMIT_MAX` / `RATE_LIMIT_TTL_MS`, `TRUST_PROXY` for Express `trust proxy`, fail-open storage on Redis errors after boot, exclusions for `/health` and `/api/auth/*`; local Compose + CI Redis; e2e uses logical Redis DB `15` and `FLUSHDB` per app boot
 
 ## Related specs
 
 - 001-feat-turborepo-monorepo-boilerplate
 - 004-feat-prisma-domain-schema-structure
 - 006-feat-resend-mailer-react-email
+- 009-feat-nest-api-rate-limiting
 
 #module #api-boilerplate #done

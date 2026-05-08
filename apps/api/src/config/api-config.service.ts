@@ -25,6 +25,18 @@ export class ApiConfigService {
     return this.api.databaseUrl;
   }
 
+  get redisUrl(): string {
+    return this.api.redisUrl;
+  }
+
+  get trustProxy(): boolean {
+    return this.api.trustProxy;
+  }
+
+  get rateLimit(): ApiRuntimeConfig['rateLimit'] {
+    return this.api.rateLimit;
+  }
+
   get auth(): ApiRuntimeConfig['auth'] {
     return this.api.auth;
   }

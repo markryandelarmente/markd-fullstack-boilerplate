@@ -10,6 +10,5 @@
   },
   "transformIgnorePatterns": ["nonexistent-to-never-exclude-node-modules-from-transform-jest-zqx9"],
   "watchman": false,
-  "maxWorkers": 1,
-  "forceExit": true
+  "maxWorkers": 1
 }

@@ -4,6 +4,9 @@ import { Test } from '@nestjs/testing';
 import { configureApp } from '../src/common/bootstrap/configure-app';
 import { ApiConfigService } from '../src/config/api-config.service';
 
+/** Logical DB 15 keeps Nest e2e throttle keys off dev/default DB 0. */
+export const E2E_REDIS_URL = 'redis://127.0.0.1:56379/15';
+
 type EnvDefaults = Partial<
   Record<
     | 'DATABASE_URL'
@@ -13,7 +16,11 @@ type EnvDefaults = Partial<
     | 'PORT'
     | 'RESEND_API_KEY'
     | 'MAIL_FROM_EMAIL'
-    | 'MAIL_FROM_NAME',
+    | 'MAIL_FROM_NAME'
+    | 'REDIS_URL'
+    | 'RATE_LIMIT_MAX'
+    | 'RATE_LIMIT_TTL_MS'
+    | 'TRUST_PROXY',
     string
   >
 >;
@@ -38,7 +45,13 @@ const DEFAULT_ENV: Record<keyof EnvDefaults, string> = {
   RESEND_API_KEY: 're_e2e_placeholder_not_a_real_key',
   MAIL_FROM_EMAIL: 'onboarding@resend.dev',
   MAIL_FROM_NAME: '',
+  REDIS_URL: E2E_REDIS_URL,
+  RATE_LIMIT_MAX: '10000',
+  RATE_LIMIT_TTL_MS: '60000',
+  TRUST_PROXY: '0',
 };
+
+const ENV_KEYS = Object.keys(DEFAULT_ENV) as Array<keyof EnvDefaults>;
 
 const REQUIRED_ENV_KEYS: Array<keyof EnvDefaults> = [
   'DATABASE_URL',
@@ -46,21 +59,22 @@ const REQUIRED_ENV_KEYS: Array<keyof EnvDefaults> = [
   'BETTER_AUTH_URL',
   'RESEND_API_KEY',
   'MAIL_FROM_EMAIL',
+  'REDIS_URL',
 ];
 
 export async function createE2eApp(options: CreateE2eAppOptions = {}): Promise<E2eAppHandle> {
-  const envDefaults = {
+  const effectiveEnv = {
     ...DEFAULT_ENV,
     ...options.envDefaults,
-  };
-
-  for (const [key, value] of Object.entries(envDefaults)) {
-    const envKey = key as keyof EnvDefaults;
-    process.env[envKey] = process.env[envKey] ?? value;
-  }
+  } as Record<keyof EnvDefaults, string>;
 
   if (options.corsOrigins) {
-    process.env.CORS_ORIGIN = options.corsOrigins.join(',');
+    effectiveEnv.CORS_ORIGIN = options.corsOrigins.join(',');
+  }
+
+  for (const [key, value] of Object.entries(effectiveEnv)) {
+    const envKey = key as keyof EnvDefaults;
+    process.env[envKey] = value;
   }
 
   for (const key of REQUIRED_ENV_KEYS) {
@@ -88,6 +102,9 @@ export async function createE2eApp(options: CreateE2eAppOptions = {}): Promise<E
     app,
     close: async () => {
       await app.close();
+      for (const key of ENV_KEYS) {
+        process.env[key] = DEFAULT_ENV[key];
+      }
     },
   };
 }

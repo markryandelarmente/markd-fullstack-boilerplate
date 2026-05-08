@@ -1,5 +1,11 @@
 import { z } from 'zod';
 
+const optionalPositiveInt = (fallback: number) =>
+  z.preprocess(
+    (val) => (val === undefined || val === '' || val === null ? String(fallback) : val),
+    z.coerce.number().int().positive(),
+  );
+
 export const apiEnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
@@ -12,6 +18,16 @@ export const apiEnvSchema = z.object({
     (val) => (val === '' || val === undefined ? undefined : val),
     z.string().trim().min(1).optional(),
   ),
+  REDIS_URL: z.string().trim().min(1, 'REDIS_URL must be set'),
+  RATE_LIMIT_MAX: optionalPositiveInt(100),
+  RATE_LIMIT_TTL_MS: optionalPositiveInt(60_000),
+  TRUST_PROXY: z.preprocess((val) => {
+    if (val === undefined || val === '' || val === null) {
+      return false;
+    }
+    const s = String(val).trim().toLowerCase();
+    return s === '1' || s === 'true' || s === 'yes';
+  }, z.boolean()),
 });
 
 export type ApiEnv = z.infer<typeof apiEnvSchema>;
